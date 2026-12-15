@@ -15,6 +15,7 @@ export default function Home() {
     ...works.filter(work => work.id !== "commerce-insights" && work.category==="产品"),
     creative("just-go"),
     ...works.filter(work => work.category==="独立项目"),
+    creative("beaver"),
     creative("moon-odyssey"),
     creative("high-rise"),
   ];

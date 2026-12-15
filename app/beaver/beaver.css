@@ -1,0 +1,633 @@
+.beaver-app { line-height:1.5; }
+.beaver-app :where(button,input,select,textarea){ background:transparent; border:0 solid; padding:0; color:inherit; font:inherit; }
+.beaver-app :where(h1,h2,h3,h4,h5,h6,ul,ol,figure,dl,dd,blockquote){ padding:0; margin:0; }
+.beaver-app :where(img,svg){ display:block; max-width:100%; }
+.beaver-app table { border-collapse:collapse; }
+.beaver-app :where(ul,ol){list-style:none}
+.beaver-app {
+  --white: #ffffff;
+  --ink: #1d1d1f;
+  --body: #424245;
+  --secondary: #6e6e73;
+  --tertiary: #86868b;
+  --line: #e5e5e7;
+  --soft: #f5f5f7;
+}
+
+.beaver-app * { box-sizing: border-box; }
+
+.beaver-app {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "PingFang SC", "Noto Sans CJK SC", "Microsoft Yahei", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.beaver-app button { font: inherit; cursor: pointer; }
+.beaver-app a { color: inherit; text-decoration: none; }
+.beaver-app button:focus-visible, .beaver-app a:focus-visible { outline: 3px solid #767679; outline-offset: 4px; }
+.beaver-app ::selection { background: #d8d8dc; color: #111; }
+
+.beaver-app .site { min-height: 100vh; display: flex; flex-direction: column; }
+.beaver-app .site-main { flex: 1; }
+.beaver-app .site-header {
+  background: rgba(255,255,255,.92);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  -webkit-backdrop-filter: saturate(150%) blur(18px);
+  backdrop-filter: saturate(150%) blur(18px);
+}
+.beaver-app .header-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  height: 86px;
+  padding: 0 clamp(28px, 5.3vw, 88px);
+  display: grid;
+  grid-template-columns: 190px minmax(0,1fr) 72px;
+  align-items: center;
+  gap: 24px;
+}
+.beaver-app .wordmark { justify-self: start; font-size: 32px; font-weight: 740; letter-spacing: -.065em; }
+.beaver-app .primary-nav { display: flex; align-items: stretch; justify-content: center; height: 100%; gap: clamp(14px, 2.15vw, 41px); min-width: 0; }
+.beaver-app .nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 4px solid transparent;
+  padding-top: 4px;
+  color: #58585d;
+  font-size: clamp(12px, 1.08vw, 16px);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color .22s ease, border-color .22s ease;
+}
+.beaver-app .nav-item:hover { color: #000; }
+.beaver-app .nav-item.is-active { border-bottom-color: #1d1d1f; color: #111; font-weight: 650; }
+.beaver-app .version-tag { justify-self: end; border-radius: 30px; padding: 5px 10px; background: var(--soft); color: #6e6e73; font-size: 12px; line-height: 1; white-space: nowrap; }
+
+.beaver-app .home-hero {
+  position: relative;
+  min-height: min(650px, 68vh);
+  overflow: hidden;
+  isolation: isolate;
+  background: #fff;
+}
+.beaver-app .home-hero-sheen {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 74vw;
+  height: 760px;
+  min-width: 650px;
+  right: -24vw;
+  top: 48px;
+  transform: rotate(-17deg);
+  border-radius: 50% 50% 0 0;
+  background:
+    radial-gradient(ellipse at 17% 30%,rgba(255,255,255,.9),rgba(244,244,246,.45) 38%,rgba(230,230,233,.55) 75%,rgba(248,248,249,.2)),
+    linear-gradient(140deg,rgba(255,255,255,.85),rgba(229,229,233,.8));
+  box-shadow: -60px -35px 100px 30px rgba(248,248,250,.72);
+}
+.beaver-app .home-hero::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  right:0; bottom:0;
+  width:78%; height:100%;
+  background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.6) 27%,rgba(255,255,255,0) 70%);
+}
+.beaver-app .hero-inner { position:relative; margin:0 auto; max-width:1600px; padding: clamp(95px, 9vw, 158px) clamp(28px, 5.3vw, 88px) 90px; }
+.beaver-app .hero-copy { max-width: 900px; }
+.beaver-app .hero-eyebrow { margin-bottom: 36px; font-size: 20px; color: var(--secondary); letter-spacing: -.02em; }
+.beaver-app .hero-copy h1 { margin:0; font-size: clamp(43px, 4.1vw, 66px); font-weight: 730; letter-spacing: -.055em; line-height: 1.3; }
+.beaver-app .hero-lead { max-width:800px; margin:33px 0 0; color:var(--body); font-size:clamp(15px,1.23vw,19px); line-height:1.8; letter-spacing: -.012em; }
+.beaver-app .hero-action-row { margin-top: 48px; }
+.beaver-app .primary-button { display: inline-flex; align-items: center; justify-content: center; gap:22px; background: #1d1d1f; color:#fff; padding: 16px 27px; border-radius: 50px; font-size:15px; font-weight: 550; transition: transform .22s ease, background .22s ease, box-shadow .22s ease; }
+.beaver-app .primary-button:hover { transform:translateY(-2px); background:#000; box-shadow: 0 10px 26px rgba(0,0,0,.11); }
+.beaver-app .primary-button span { font-size:19px; line-height:1; }
+
+.beaver-app .home-facts { border-top: 1px solid #f2f2f3; background: rgba(255,255,255,.98); }
+.beaver-app .facts-inner { max-width:1600px; margin:auto; padding: 45px clamp(28px, 5.3vw, 88px) 70px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+.beaver-app .fact { min-width:0; padding:2px 36px 4px 0; }
+.beaver-app .fact + .fact { border-left:1px solid var(--line); padding-left:42px; }
+.beaver-app .fact-label { font-size:13px; color:var(--tertiary); font-weight:500; letter-spacing:.02em; }
+.beaver-app .fact h2 { font-size: clamp(17px, 1.6vw, 25px); margin: 20px 0 9px; font-weight:650; letter-spacing:-.035em; line-height:1.42; }
+.beaver-app .fact p { margin:0; font-size:13px; color:var(--secondary); line-height:1.6; }
+.beaver-app .site-footer { width:100%; max-width:1600px; margin:0 auto; padding: 24px clamp(28px, 5.3vw, 88px) 30px; border-top:1px solid var(--line); display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; color:var(--tertiary); font-size:11px; }
+
+.beaver-app .section-page { max-width: 1600px; margin:0 auto; padding: 31px clamp(28px, 5.3vw, 88px) 130px; }
+.beaver-app .page-topline { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:11px; letter-spacing:.08em; color:#a3a3a8; }
+.beaver-app .section-head { padding: clamp(58px, 6.4vw, 108px) 0 62px; }
+.beaver-app .section-caption { margin:0 0 19px; font-size:14px; color:var(--tertiary); }
+.beaver-app .section-head h1 { margin:0; font-size:clamp(48px, 5.3vw, 84px); letter-spacing:-.06em; line-height:1.16; font-weight:740; }
+.beaver-app .section-lead { max-width:770px; margin:28px 0 0; font-size:clamp(15px,1.35vw,19px); color:#5c5c61; line-height:1.85; }
+
+.beaver-app .module-section { border-top: 1px solid var(--line); }
+.beaver-app .tab-list { display:flex; gap:6px; align-items:center; flex-wrap:nowrap; overflow-x:auto; padding: 34px 0 28px; scrollbar-width:thin; }
+.beaver-app .tab-button { border:1px solid transparent; background:transparent; padding:12px clamp(18px,1.95vw,31px); color:#67676c; font-size:15px; white-space:nowrap; border-radius:100px; transition:background .2s,color .2s,box-shadow .2s; }
+.beaver-app .tab-button:hover { background:#f5f5f7; color:#111; }
+.beaver-app .tab-button.selected { background:#1d1d1f; color:#fff; box-shadow:0 3px 12px rgba(0,0,0,.08); }
+.beaver-app .module-panel { border-radius:24px; background:#f5f5f7; padding:clamp(28px,4vw,67px); min-height:430px; }
+.beaver-app .module-panel-index { font-size:12px; letter-spacing:.08em; color:#8d8d92; }
+.beaver-app .module-content-grid { margin-top:40px; display:grid; grid-template-columns: 1.14fr .86fr; column-gap:clamp(55px,7vw,120px); }
+.beaver-app .module-summary h2 { margin:0; font-size:clamp(30px,3.1vw,51px); font-weight:700; letter-spacing:-.045em; line-height:1.27; }
+.beaver-app .module-summary p { max-width:610px; margin:20px 0 32px; font-size:clamp(15px,1.2vw,19px); color:#5d5d62; line-height:1.85; }
+.beaver-app .draft-status { font-size:13px; display:inline-flex; align-items:center; gap:8px; color:#77777c; }
+.beaver-app .draft-status > span { display:block; height:7px; width:7px; border-radius:50%; background:#bdbdc2; }
+.beaver-app .module-outline { border-top:1px solid #dbdbdf; }
+.beaver-app .outline-kicker { display:block; padding:18px 0 12px; font-size:12px; color:#86868b; }
+.beaver-app .outline-row { display:flex; align-items:baseline; gap:22px; border-bottom:1px solid #dedee2; padding:17px 0; }
+.beaver-app .outline-row span { font-size:12px; color:#98989d; }
+.beaver-app .outline-row strong { font-size:15px; font-weight:560; line-height:1.55; }
+.beaver-app .outline-note { margin:19px 0 0; color:#838388; font-size:12px; line-height:1.7; }
+.beaver-app .module-legend { margin-top:25px; color:#9b9ba0; font-size:12px; line-height:1.6; }
+
+@media(max-width:1250px) {
+  .beaver-app .header-inner { grid-template-columns: 135px minmax(0,1fr) 55px; gap:14px; }
+  .beaver-app .wordmark { font-size:29px; }
+  .beaver-app .primary-nav { gap:clamp(11px,1.45vw,23px); }
+  .beaver-app .fact + .fact { padding-left:25px; }
+  .beaver-app .fact { padding-right:24px; }
+}
+
+@media(max-width:950px) {
+  .beaver-app .header-inner { height:auto; grid-template-columns:1fr auto; padding-top:18px; gap:12px; }
+  .beaver-app .primary-nav { grid-column:1/-1; grid-row:2; height:49px; justify-content:flex-start; overflow-x:auto; gap:26px; scrollbar-width:none; }
+  .beaver-app .primary-nav::-webkit-scrollbar { display:none; }
+  .beaver-app .nav-item { font-size:14px; padding:0 0 2px; border-bottom-width:3px; }
+  .beaver-app .version-tag { grid-column:2; grid-row:1; }
+  .beaver-app .hero-inner { padding-top:102px; }
+  .beaver-app .hero-copy h1 { font-size:clamp(40px,5.6vw,57px); }
+  .beaver-app .home-hero { min-height:560px; }
+  .beaver-app .facts-inner { grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 0; }
+  .beaver-app .fact:nth-child(3) { padding-left:0; border-left:0; }
+  .beaver-app .fact:nth-child(4) { border-left:1px solid var(--line); }
+}
+
+@media(max-width:650px) {
+  .beaver-app .header-inner { padding:14px 22px 0; }
+  .beaver-app .wordmark { font-size:29px; }
+  .beaver-app .primary-nav { height:49px; gap:23px; }
+  .beaver-app .hero-inner { padding:82px 24px 70px; }
+  .beaver-app .home-hero { min-height:610px; }
+  .beaver-app .home-hero-sheen { width:110vw; min-width:0; height:600px; top:140px; right:-55vw; transform:rotate(-25deg); }
+  .beaver-app .home-hero::after { width:120%; }
+  .beaver-app .hero-eyebrow { font-size:17px; margin-bottom:29px; }
+  .beaver-app .hero-copy h1 { font-size:clamp(35px,9.4vw,50px); line-height:1.32; letter-spacing:-.055em; }
+  .beaver-app .hero-lead { font-size:15px; line-height:1.85; margin-top:28px; }
+  .beaver-app .desktop-only { display:none; }
+  .beaver-app .hero-action-row { margin-top:36px; }
+  .beaver-app .facts-inner { padding:35px 25px 52px; grid-template-columns:1fr 1fr; gap:34px 0; }
+  .beaver-app .fact { padding:0 15px 0 0; }
+  .beaver-app .fact + .fact { padding-left:19px; }
+  .beaver-app .fact:nth-child(3) { padding-left:0; border:0; }
+  .beaver-app .fact:nth-child(4) { padding-left:19px; }
+  .beaver-app .fact-label { font-size:10px; letter-spacing:.035em; }
+  .beaver-app .fact h2 { margin-top:12px; font-size:17px; }
+  .beaver-app .fact p { font-size:11px; }
+  .beaver-app .site-footer { padding:22px 24px; flex-direction:column; }
+  .beaver-app .section-page { padding:26px 22px 90px; }
+  .beaver-app .page-topline { font-size:10px; }
+  .beaver-app .section-head { padding:56px 0 38px; }
+  .beaver-app .section-head h1 { font-size:49px; }
+  .beaver-app .section-lead { font-size:15px; margin-top:18px; }
+  .beaver-app .tab-list { padding:23px 0 20px; gap:5px; }
+  .beaver-app .tab-button { font-size:13px; padding:11px 16px; }
+  .beaver-app .module-panel { border-radius:18px; min-height:430px; padding:28px 24px 33px; }
+  .beaver-app .module-content-grid { margin-top:22px; grid-template-columns:1fr; gap:40px; }
+  .beaver-app .module-summary h2 { font-size:34px; }
+  .beaver-app .module-summary p { font-size:15px; }
+  .beaver-app .module-legend { font-size:11px; }
+}
+
+
+/* Beaver competitor research */
+.beaver-app .competitor-page { max-width:1600px; margin:0 auto; padding:31px clamp(28px,5.3vw,88px) 80px; }
+.beaver-app .competitor-topline { display:flex; justify-content:space-between; gap:14px; color:#a0a0a5; font-size:11px; letter-spacing:.09em; }
+.beaver-app .competitor-heading { padding:clamp(55px,6.2vw,98px) 0 48px; }
+.beaver-app .competitor-eyebrow { margin:0 0 20px; color:#8b8b90; font-size:12px; letter-spacing:.13em; }
+.beaver-app .competitor-heading h1 { margin:0; font-size:clamp(48px,6.2vw,88px); line-height:1.13; letter-spacing:-.065em; font-weight:740; }
+.beaver-app .competitor-mobile-break { display:none; }
+.beaver-app .competitor-intro { margin:25px 0 0; color:#5e5e63; font-size:17px; line-height:1.85; max-width:800px; }
+.beaver-app .competitor-meta { display:flex; flex-wrap:wrap; gap:10px 30px; margin-top:30px; color:#929298; font-size:12px; }
+.beaver-app .research-route { position:relative; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); padding:0 0 27px; border-bottom:1px solid var(--line); }
+.beaver-app .route-node { position:relative; display:flex; flex-direction:column; align-items:flex-start; text-align:left; border:0; background:transparent; padding:0 16px 0 0; color:#77777d; min-width:0; }
+.beaver-app .route-dot { z-index:1; display:flex; align-items:center; justify-content:center; width:35px; height:35px; border:1px solid #d9d9dd; border-radius:50%; background:#fff; color:#818187; font-size:11px; transition:all .2s ease; }
+.beaver-app .route-connector { position:absolute; top:17px; left:35px; right:0; height:1px; background:#dcdce0; }
+.beaver-app .route-node.active .route-dot { background:#1d1d1f; border-color:#1d1d1f; color:#fff; }
+.beaver-app .route-node.active .route-title { color:#1d1d1f; }
+.beaver-app .route-title { margin-top:15px; color:#444449; font-size:15px; font-weight:650; transition:color .2s ease; }
+.beaver-app .route-hint { margin-top:6px; color:#96969b; font-size:11px; white-space:nowrap; }
+.beaver-app .research-content { padding-top:35px; }
+.beaver-app .research-panel { animation:research-fade-in .24s ease both; }
+@keyframes research-fade-in { from { opacity:.5; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+.beaver-app .panel-heading-row { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:38px; }
+.beaver-app .panel-kicker { margin:0 0 12px; color:#96969b; font-size:11px; letter-spacing:.1em; }
+.beaver-app .panel-heading-row h2 { margin:0; font-size:clamp(34px,4vw,54px); line-height:1.2; letter-spacing:-.055em; font-weight:700; }
+.beaver-app .panel-lead { margin:15px 0 0; color:#77777d; font-size:15px; line-height:1.7; }
+.beaver-app .panel-index { color:#a2a2a7; font-size:11px; letter-spacing:.1em; white-space:nowrap; padding-bottom:7px; }
+.beaver-app .landscape-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:26px 0; }
+.beaver-app .landscape-stat { display:flex; flex-direction:column; gap:8px; padding:0 24px; border-left:1px solid var(--line); }
+.beaver-app .landscape-stat:first-child { padding-left:0; border-left:0; }
+.beaver-app .landscape-stat strong { color:#1d1d1f; font-size:clamp(30px,3.5vw,48px); font-weight:680; letter-spacing:-.055em; }
+.beaver-app .landscape-stat span { color:#4f4f54; font-size:13px; }
+.beaver-app .landscape-section-title { display:flex; justify-content:space-between; align-items:center; gap:14px; margin:39px 0 18px; }
+.beaver-app .landscape-section-title h3,.beaver-app .focus-list-heading h3 { margin:0; font-size:17px; font-weight:650; letter-spacing:-.02em; }
+.beaver-app .landscape-section-title a,.beaver-app .landscape-section-title span,.beaver-app .focus-list-heading span { color:#929298; font-size:11px; }
+.beaver-app .landscape-section-title a:hover { color:#1d1d1f; }
+.beaver-app .market-signal-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:#e6e6e9; border:1px solid #e6e6e9; }
+.beaver-app .market-signal { display:flex; flex-direction:column; min-height:139px; background:#fafafa; padding:21px 20px; }
+.beaver-app .market-signal strong { font-size:30px; letter-spacing:-.05em; font-weight:680; }
+.beaver-app .market-signal span { margin-top:9px; color:#424247; font-size:13px; line-height:1.5; }
+.beaver-app .market-signal small { margin-top:auto; padding-top:12px; color:#99999e; font-size:10px; line-height:1.5; }
+.beaver-app .route-category-list { border-top:1px solid var(--line); }
+.beaver-app .route-category { width:100%; display:grid; grid-template-columns:1fr 70px 120px; align-items:center; gap:18px; padding:19px 0; text-align:left; background:transparent; border:0; border-bottom:1px solid var(--line); color:#1d1d1f; }
+.beaver-app .route-category:hover .route-category-name,.beaver-app .route-category:hover .route-category-arrow { color:#000; }
+.beaver-app .route-category-name { font-size:16px; font-weight:580; }
+.beaver-app .route-category strong { font-size:21px; font-weight:650; text-align:right; }
+.beaver-app .route-category-arrow { color:#99999e; font-size:12px; text-align:right; }
+.beaver-app .method-note { margin-top:42px; padding:24px 27px; background:#f5f5f7; border-radius:16px; }
+.beaver-app .method-note strong { font-size:13px; }
+.beaver-app .method-note ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 35px; margin:17px 0 0; padding-left:17px; color:#717177; font-size:12px; line-height:1.7; }
+.beaver-app .database-controls { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:22px; }
+.beaver-app .category-filters { display:flex; flex-wrap:wrap; gap:7px; }
+.beaver-app .category-filter { border:1px solid #e4e4e7; background:#fff; border-radius:30px; padding:9px 15px; color:#707076; font-size:12px; transition:all .2s ease; }
+.beaver-app .category-filter.selected { background:#1d1d1f; color:#fff; border-color:#1d1d1f; }
+.beaver-app .competitor-search { display:flex; flex-direction:column; gap:6px; width:220px; flex-shrink:0; color:#99999e; font-size:10px; }
+.beaver-app .competitor-search input { width:100%; border:0; border-bottom:1px solid #dcdce0; outline:none; border-radius:0; padding:9px 0; background:transparent; color:#1d1d1f; font-size:13px; }
+.beaver-app .competitor-search input:focus { border-bottom-color:#1d1d1f; }
+.beaver-app .competitor-list { border-top:1px solid #dcdce0; }
+.beaver-app .competitor-row { width:100%; display:grid; grid-template-columns:1.05fr 1fr 1.1fr 1.25fr 90px; gap:16px; align-items:center; padding:17px 14px; border:0; border-bottom:1px solid var(--line); background:#fff; text-align:left; color:#1d1d1f; transition:background .18s ease; }
+.beaver-app .competitor-row:hover { background:#f7f7f8; }
+.beaver-app .competitor-row.memo-row { background:#f5f5f7; }
+.beaver-app .competitor-row-main { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.beaver-app .competitor-row-title { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+.beaver-app .competitor-row-title strong { font-size:14px; font-weight:680; }
+.beaver-app .competitor-row-title em,.beaver-app .competitor-row-title i { font-style:normal; font-size:9px; font-weight:600; padding:4px 7px; border-radius:20px; background:#1d1d1f; color:#fff; }
+.beaver-app .competitor-row-title i { background:#ececef; color:#66666b; }
+.beaver-app .competitor-row-main small { color:#929298; font-size:11px; }
+.beaver-app .competitor-row-country,.beaver-app .competitor-row-form,.beaver-app .competitor-row-stage { color:#66666c; font-size:11px; line-height:1.55; }
+.beaver-app .competitor-row-open { justify-self:end; color:#77777d; font-size:11px; white-space:nowrap; }
+.beaver-app .empty-state { padding:36px 0; color:#929298; text-align:center; font-size:13px; }
+.beaver-app .panel-footnote { margin:17px 0 0; color:#9a9aa0; font-size:11px; line-height:1.7; }
+.beaver-app .memo-feature { display:block; width:100%; border:0; border-radius:20px; padding:clamp(25px,4vw,52px); background:#f3f3f5; color:#1d1d1f; text-align:left; transition:background .2s ease,transform .2s ease; }
+.beaver-app .memo-feature:hover { background:#ededf0; transform:translateY(-2px); }
+.beaver-app .memo-feature-top,.beaver-app .memo-feature-bottom { display:flex; justify-content:space-between; align-items:center; gap:12px; color:#8a8a90; font-size:10px; letter-spacing:.08em; }
+.beaver-app .memo-feature-top em { font-style:normal; color:#fff; background:#1d1d1f; padding:6px 10px; border-radius:20px; letter-spacing:0; }
+.beaver-app .memo-feature-body { display:grid; grid-template-columns:1.2fr .8fr; gap:40px; padding:34px 0 38px; }
+.beaver-app .memo-country { margin:0 0 15px; color:#77777d; font-size:12px; }
+.beaver-app .memo-feature-body h3 { margin:0; font-size:clamp(54px,8vw,94px); font-weight:740; letter-spacing:-.075em; line-height:1; }
+.beaver-app .memo-tagline { margin:14px 0 0; color:#6c6c72; font-size:17px; }
+.beaver-app .memo-description { max-width:520px; margin:18px 0 0; color:#5c5c62; font-size:14px; line-height:1.8; }
+.beaver-app .memo-facts { display:grid; grid-template-columns:1fr 1fr; gap:24px 20px; align-content:center; border-left:1px solid #dcdce0; padding-left:34px; }
+.beaver-app .memo-facts span { display:flex; flex-direction:column; gap:8px; }
+.beaver-app .memo-facts small { color:#939399; font-size:10px; }
+.beaver-app .memo-facts strong { color:#3c3c41; font-size:13px; font-weight:620; line-height:1.5; }
+.beaver-app .memo-feature-bottom { border-top:1px solid #dcdce0; padding-top:18px; letter-spacing:0; }
+.beaver-app .memo-feature-bottom strong { color:#1d1d1f; font-size:12px; }
+.beaver-app .focus-list-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:42px 0 17px; }
+.beaver-app .focus-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:#e4e4e7; border:1px solid #e4e4e7; }
+.beaver-app .focus-item { display:flex; flex-direction:column; align-items:flex-start; min-height:188px; padding:22px; border:0; background:#fff; text-align:left; transition:background .18s ease; }
+.beaver-app .focus-item:hover { background:#f7f7f8; }
+.beaver-app .focus-item-country { color:#939399; font-size:10px; }
+.beaver-app .focus-item > strong { margin-top:12px; font-size:20px; letter-spacing:-.035em; }
+.beaver-app .focus-item > small { margin-top:5px; color:#929298; font-size:11px; }
+.beaver-app .focus-item-note { margin-top:15px; color:#66666c; font-size:12px; line-height:1.6; }
+.beaver-app .focus-item-open { margin-top:auto; padding-top:14px; color:#88888e; font-size:11px; }
+.beaver-app .comparison-table-wrap { overflow-x:auto; border-top:1px solid #dcdce0; }
+.beaver-app .comparison-table { width:100%; border-collapse:collapse; min-width:900px; }
+.beaver-app .comparison-table th { padding:14px 12px; text-align:left; color:#99999e; font-size:10px; font-weight:550; border-bottom:1px solid var(--line); white-space:nowrap; }
+.beaver-app .comparison-table td { padding:17px 12px; border-bottom:1px solid var(--line); color:#606066; font-size:11px; line-height:1.55; vertical-align:top; }
+.beaver-app .comparison-table td:first-child { color:#1d1d1f; font-size:13px; font-weight:650; white-space:nowrap; }
+.beaver-app .comparison-table td:first-child em { display:inline-block; margin-left:6px; padding:3px 6px; background:#1d1d1f; color:#fff; border-radius:12px; font-size:9px; font-style:normal; }
+.beaver-app .comparison-table td small { display:block; margin-top:5px; color:#9a9aa0; font-size:10px; }
+.beaver-app .comparison-table td button { border:0; background:transparent; color:#55555b; font-size:11px; white-space:nowrap; }
+.beaver-app .comparison-table td button:hover { color:#000; }
+.beaver-app .insight-list { border-top:1px solid #dcdce0; }
+.beaver-app .insight-row { display:grid; grid-template-columns:70px 1fr; gap:18px; padding:27px 0; border-bottom:1px solid var(--line); }
+.beaver-app .insight-number { color:#a0a0a5; font-size:13px; }
+.beaver-app .insight-copy h3 { margin:0; font-size:19px; font-weight:650; letter-spacing:-.025em; }
+.beaver-app .insight-copy p { margin:10px 0 13px; color:#68686e; font-size:13px; line-height:1.7; }
+.beaver-app .insight-copy div { color:#48484e; font-size:12px; line-height:1.7; }
+.beaver-app .insight-copy div strong { color:#1d1d1f; }
+.beaver-app .insight-conclusion { display:flex; flex-direction:column; gap:16px; margin-top:38px; padding:30px; background:#f5f5f7; border-radius:16px; }
+.beaver-app .insight-conclusion span { color:#99999e; font-size:10px; letter-spacing:.1em; }
+.beaver-app .insight-conclusion strong { max-width:900px; color:#1d1d1f; font-size:clamp(19px,2.4vw,29px); line-height:1.55; letter-spacing:-.035em; }
+.beaver-app .competitor-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:62px; padding-top:22px; border-top:1px solid var(--line); color:#a0a0a5; font-size:10px; }
+
+.beaver-app .competitor-modal-backdrop { position:fixed; z-index:100; inset:0; display:flex; align-items:center; justify-content:center; padding:28px; background:rgba(20,20,22,.38); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+.beaver-app .competitor-modal { display:flex; flex-direction:column; width:min(960px,100%); max-height:min(90vh,980px); overflow-y:auto; padding:clamp(24px,4vw,46px); border-radius:22px; background:#fff; box-shadow:0 24px 90px rgba(0,0,0,.18); }
+.beaver-app .modal-header { display:flex; justify-content:space-between; align-items:flex-start; gap:22px; padding-bottom:25px; border-bottom:1px solid var(--line); }
+.beaver-app .modal-kicker { margin:0 0 12px; color:#9a9aa0; font-size:10px; letter-spacing:.1em; }
+.beaver-app .modal-header h2 { margin:0; font-size:clamp(35px,5vw,54px); line-height:1.1; letter-spacing:-.06em; }
+.beaver-app .modal-subtitle { margin:12px 0 0; color:#77777d; font-size:12px; }
+.beaver-app .modal-close { flex-shrink:0; width:38px; height:38px; border:0; border-radius:50%; background:#f2f2f4; color:#444449; font-size:27px; line-height:1; }
+.beaver-app .modal-close:hover { background:#e6e6e9; }
+.beaver-app .modal-highlight-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin:23px 0 35px; background:#e7e7ea; border:1px solid #e7e7ea; }
+.beaver-app .modal-highlight-grid > div { display:flex; flex-direction:column; gap:8px; min-height:92px; padding:16px 18px; background:#fafafa; }
+.beaver-app .modal-highlight-grid small { color:#99999e; font-size:10px; }
+.beaver-app .modal-highlight-grid strong { color:#343439; font-size:12px; font-weight:600; line-height:1.6; }
+.beaver-app .modal-section-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:13px; }
+.beaver-app .modal-section-heading h3 { margin:0; font-size:16px; font-weight:650; }
+.beaver-app .modal-section-heading span { color:#a0a0a5; font-size:9px; letter-spacing:.08em; }
+.beaver-app .modal-analysis-row { display:grid; grid-template-columns:36px 1fr; gap:12px; padding:19px 0; border-top:1px solid var(--line); }
+.beaver-app .modal-analysis-row > span { padding-top:2px; color:#a1a1a6; font-size:11px; }
+.beaver-app .modal-analysis-row h4 { margin:0; color:#2d2d32; font-size:14px; font-weight:650; }
+.beaver-app .modal-analysis-row p { margin:8px 0 8px; color:#66666c; font-size:12px; line-height:1.8; }
+.beaver-app .modal-analysis-row small { color:#a0a0a5; font-size:9px; }
+.beaver-app .modal-sources { margin-top:35px; }
+.beaver-app .modal-source-list { border-top:1px solid var(--line); }
+.beaver-app .modal-source-list a { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid var(--line); color:#444449; font-size:12px; }
+.beaver-app .modal-source-list a:hover { color:#000; }
+.beaver-app .modal-source-list a strong { color:#88888e; font-size:10px; font-weight:550; white-space:nowrap; }
+.beaver-app .modal-disclaimer { margin-top:22px; padding:15px 17px; border-radius:10px; background:#f5f5f7; color:#8b8b91; font-size:10px; line-height:1.7; }
+
+@media(max-width:1050px) {
+  .beaver-app .competitor-row { grid-template-columns:1fr 1fr 1.1fr 1fr; }
+  .beaver-app .competitor-row-stage { display:none; }
+  .beaver-app .competitor-row-open { grid-column:4; }
+  .beaver-app .focus-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:760px) {
+  .beaver-app .competitor-page { padding:25px 22px 60px; }
+  .beaver-app .competitor-topline { font-size:9px; }
+  .beaver-app .competitor-heading { padding:55px 0 36px; }
+  .beaver-app .competitor-heading h1 { font-size:53px; }
+  .beaver-app .competitor-mobile-break { display:block; }
+  .beaver-app .competitor-desktop-break { display:none; }
+  .beaver-app .competitor-intro { font-size:14px; }
+  .beaver-app .competitor-meta { flex-direction:column; gap:7px; font-size:11px; }
+  .beaver-app .research-route { display:flex; overflow-x:auto; gap:0; padding-bottom:18px; scrollbar-width:thin; }
+  .beaver-app .route-node { flex:0 0 145px; }
+  .beaver-app .route-hint { font-size:10px; }
+  .beaver-app .research-content { padding-top:27px; }
+  .beaver-app .panel-heading-row { align-items:flex-start; margin-bottom:27px; }
+  .beaver-app .panel-heading-row h2 { font-size:38px; }
+  .beaver-app .panel-index { font-size:9px; }
+  .beaver-app .panel-lead { font-size:13px; }
+  .beaver-app .landscape-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 0; }
+  .beaver-app .landscape-stat { padding:0 13px; }
+  .beaver-app .landscape-stat:nth-child(odd) { padding-left:0; border-left:0; }
+  .beaver-app .landscape-stat strong { font-size:34px; }
+  .beaver-app .market-signal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .beaver-app .market-signal { min-height:125px; padding:17px 14px; }
+  .beaver-app .market-signal strong { font-size:26px; }
+  .beaver-app .method-note { padding:20px; }
+  .beaver-app .method-note ul { grid-template-columns:1fr; }
+  .beaver-app .route-category { grid-template-columns:1fr 45px; }
+  .beaver-app .route-category-arrow { grid-column:1/-1; text-align:left; }
+  .beaver-app .database-controls { align-items:stretch; flex-direction:column; }
+  .beaver-app .competitor-search { width:100%; }
+  .beaver-app .competitor-row { grid-template-columns:1fr auto; gap:8px 12px; padding:15px 10px; }
+  .beaver-app .competitor-row-country { grid-column:2; grid-row:1; text-align:right; }
+  .beaver-app .competitor-row-form { grid-column:1; }
+  .beaver-app .competitor-row-stage { display:none; }
+  .beaver-app .competitor-row-open { grid-column:2; grid-row:2; }
+  .beaver-app .memo-feature-body { grid-template-columns:1fr; gap:26px; padding:27px 0; }
+  .beaver-app .memo-feature-body h3 { font-size:65px; }
+  .beaver-app .memo-facts { border-left:0; border-top:1px solid #dcdce0; padding:22px 0 0; }
+  .beaver-app .focus-grid { grid-template-columns:1fr; }
+  .beaver-app .focus-item { min-height:160px; }
+  .beaver-app .insight-row { grid-template-columns:38px 1fr; }
+  .beaver-app .competitor-footer { flex-direction:column; margin-top:45px; }
+  .beaver-app .competitor-modal-backdrop { padding:10px; align-items:flex-end; }
+  .beaver-app .competitor-modal { max-height:92vh; border-radius:20px 20px 12px 12px; padding:22px 19px; }
+  .beaver-app .modal-highlight-grid { grid-template-columns:1fr; }
+  .beaver-app .modal-highlight-grid > div { min-height:auto; }
+  .beaver-app .modal-header h2 { font-size:39px; }
+  .beaver-app .modal-source-list a { font-size:11px; }
+}
+
+
+/* Beaver competitor research refinement */
+.beaver-app .competitor-page { max-width:1600px; margin:0 auto; padding:31px clamp(28px,5.3vw,88px) 80px; }
+.beaver-app .competitor-topline,.beaver-app .competitor-meta,.beaver-app .method-note,.beaver-app .panel-footnote,.beaver-app .competitor-footer,.beaver-app .modal-disclaimer { display:none !important; }
+.beaver-app .competitor-heading { padding:clamp(58px,7vw,100px) 0 52px; }
+.beaver-app .competitor-heading h1 { font-size:clamp(52px,6.6vw,92px); }
+.beaver-app .competitor-intro { max-width:760px; font-size:17px; }
+.beaver-app .panel-index { color:#77777d; font-size:12px; }
+.beaver-app .database-controls { align-items:center; }
+.beaver-app .competitor-card-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.beaver-app .competitor-card { display:flex; flex-direction:column; min-width:0; overflow:hidden; padding:0; border:1px solid #e8e8eb; border-radius:16px; background:#fff; color:#1d1d1f; text-align:left; transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+.beaver-app .competitor-card:hover { transform:translateY(-3px); border-color:#c9c9ce; box-shadow:0 12px 32px rgba(0,0,0,.055); }
+.beaver-app .competitor-card-visual { position:relative; display:flex; align-items:center; justify-content:center; height:220px; overflow:hidden; background:#f5f5f6; }
+.beaver-app .competitor-card-visual > img { width:100%; height:100%; object-fit:contain; object-position:center; mix-blend-mode:multiply; }
+.beaver-app .competitor-card-category { position:absolute; left:13px; top:13px; padding:6px 9px; border-radius:20px; background:rgba(255,255,255,.9); color:#6f6f75; font-size:10px; }
+.beaver-app .competitor-card-visual > em { position:absolute; right:13px; top:13px; padding:6px 9px; border-radius:20px; background:#1d1d1f; color:#fff; font-size:10px; font-style:normal; }
+.beaver-app .competitor-card-body { display:flex; flex-direction:column; gap:13px; padding:17px 18px 16px; }
+.beaver-app .competitor-card-title { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+.beaver-app .competitor-card-title > div { display:flex; flex-direction:column; gap:4px; }
+.beaver-app .competitor-card-title strong { font-size:18px; letter-spacing:-.03em; }
+.beaver-app .competitor-card-title small { color:#99999e; font-size:11px; }
+.beaver-app .competitor-card-title > span { color:#77777d; font-size:11px; white-space:nowrap; }
+.beaver-app .competitor-card-body > p { min-height:42px; margin:0; color:#55555b; font-size:12px; line-height:1.7; }
+.beaver-app .competitor-card-bottom { display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:12px; border-top:1px solid #ededf0; }
+.beaver-app .competitor-card-bottom span { color:#96969b; font-size:10px; line-height:1.5; }
+.beaver-app .competitor-card-bottom b { color:#3f3f44; font-size:10px; font-weight:600; white-space:nowrap; }
+.beaver-app .product-placeholder { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%; min-height:170px; overflow:hidden; color:#a1a1a8; background:radial-gradient(circle at 50% 40%,#fff 0,#f5f5f6 65%); }
+.beaver-app .product-placeholder svg { width:62%; max-width:250px; height:140px; color:#a3a3aa; }
+.beaver-app .product-placeholder > span { margin-top:1px; color:#aaaab0; font-size:8px; letter-spacing:.16em; }
+.beaver-app .product-placeholder > strong { margin-top:5px; color:#77777d; font-size:12px; font-weight:600; }
+.beaver-app .product-placeholder.platform-art svg { color:#77777e; }
+.beaver-app .product-placeholder.adjacent-art svg { color:#a0a0a6; }
+.beaver-app .memo-feature-v2 { display:grid; grid-template-columns:1.05fr .95fr; width:100%; overflow:hidden; padding:0; border:1px solid #e7e7ea; border-radius:20px; background:#f5f5f6; color:#1d1d1f; text-align:left; transition:transform .2s ease,background .2s ease; }
+.beaver-app .memo-feature-v2:hover { transform:translateY(-2px); background:#f0f0f2; }
+.beaver-app .memo-feature-image { min-height:410px; display:flex; align-items:center; justify-content:center; overflow:hidden; background:#e9e9ec; }
+.beaver-app .memo-feature-image img { width:100%; height:100%; min-height:410px; object-fit:cover; }
+.beaver-app .memo-feature-copy { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:clamp(28px,4vw,55px); }
+.beaver-app .memo-feature-label { color:#99999e; font-size:10px; letter-spacing:.12em; }
+.beaver-app .memo-feature-copy .memo-country { margin:22px 0 8px; }
+.beaver-app .memo-feature-copy h3 { margin:0; font-size:clamp(54px,7vw,82px); line-height:1; letter-spacing:-.075em; }
+.beaver-app .memo-feature-copy .memo-tagline { margin:10px 0 0; color:#77777d; font-size:16px; }
+.beaver-app .memo-feature-copy .memo-description { margin:20px 0 0; max-width:480px; color:#5c5c62; font-size:13px; line-height:1.8; }
+.beaver-app .memo-feature-pills { display:flex; flex-wrap:wrap; gap:7px; margin-top:20px; }
+.beaver-app .memo-feature-pills span { padding:7px 10px; border:1px solid #dedee2; border-radius:20px; color:#6c6c72; font-size:10px; }
+.beaver-app .memo-feature-link { margin-top:28px; color:#1d1d1f; font-size:12px; }
+.beaver-app .focus-grid-v2 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.beaver-app .focus-card-v2 { display:flex; flex-direction:column; overflow:hidden; border:1px solid #e8e8eb; border-radius:15px; background:#fff; color:#1d1d1f; text-align:left; transition:transform .2s ease,box-shadow .2s ease; }
+.beaver-app .focus-card-v2:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(0,0,0,.05); }
+.beaver-app .focus-card-image { height:175px; overflow:hidden; background:#f5f5f6; }
+.beaver-app .focus-card-image > img { width:100%; height:100%; object-fit:contain; }
+.beaver-app .focus-card-copy { display:flex; flex-direction:column; align-items:flex-start; padding:16px; }
+.beaver-app .focus-card-copy > span { color:#96969b; font-size:10px; }
+.beaver-app .focus-card-copy > strong { margin-top:8px; font-size:20px; letter-spacing:-.035em; }
+.beaver-app .focus-card-copy > small { margin-top:4px; color:#99999e; font-size:11px; }
+.beaver-app .focus-card-copy > p { min-height:42px; margin:12px 0; color:#66666c; font-size:12px; line-height:1.65; }
+.beaver-app .focus-card-copy > b { margin-top:auto; color:#45454a; font-size:10px; font-weight:600; }
+.beaver-app .competitor-modal-v2 { position:relative; width:min(1100px,100%); max-height:min(93vh,1100px); overflow-y:auto; padding:0 clamp(20px,3.8vw,44px) 38px; border-radius:22px; background:#fff; box-shadow:0 24px 90px rgba(0,0,0,.18); scroll-behavior:smooth; }
+.beaver-app .modal-close-v2 { position:sticky; z-index:5; top:16px; float:right; margin-top:16px; margin-right:-18px; width:38px; height:38px; border:0; border-radius:50%; background:rgba(245,245,247,.94); color:#444449; font-size:27px; line-height:1; }
+.beaver-app .modal-close-v2:hover { background:#e8e8eb; }
+.beaver-app .modal-hero-v2 { display:grid; grid-template-columns:.9fr 1.1fr; gap:34px; align-items:center; padding:48px 0 34px; border-bottom:1px solid #e9e9ec; }
+.beaver-app .modal-hero-visual { height:340px; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:15px; background:#f4f4f6; }
+.beaver-app .modal-hero-visual > img { width:100%; height:100%; object-fit:contain; }
+.beaver-app .modal-hero-copy { padding-right:24px; }
+.beaver-app .modal-company { margin:0 0 13px; color:#8f8f95; font-size:12px; }
+.beaver-app .modal-hero-copy h2 { margin:0; font-size:clamp(42px,5.2vw,64px); line-height:1.06; letter-spacing:-.065em; }
+.beaver-app .modal-positioning { margin:15px 0 0; color:#55555b; font-size:16px; line-height:1.7; }
+.beaver-app .modal-form-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:19px; }
+.beaver-app .modal-form-tags span { padding:7px 10px; border-radius:20px; background:#f1f1f3; color:#66666c; font-size:10px; }
+.beaver-app .modal-stage { display:flex; flex-direction:column; gap:7px; margin-top:25px; padding-top:18px; border-top:1px solid #e7e7ea; }
+.beaver-app .modal-stage small { color:#99999e; font-size:10px; }
+.beaver-app .modal-stage strong { color:#343439; font-size:13px; line-height:1.6; font-weight:620; }
+.beaver-app .modal-jump-nav { position:sticky; z-index:4; top:0; display:flex; gap:8px; overflow-x:auto; padding:15px 0; background:rgba(255,255,255,.96); border-bottom:1px solid #e9e9ec; scrollbar-width:none; }
+.beaver-app .modal-jump-nav::-webkit-scrollbar { display:none; }
+.beaver-app .modal-jump-nav a { flex:0 0 auto; padding:8px 12px; border-radius:20px; background:#f5f5f6; color:#66666c; font-size:11px; }
+.beaver-app .modal-jump-nav a:hover { background:#e9e9ec; color:#1d1d1f; }
+.beaver-app .modal-section-v2 { padding:30px 0; border-bottom:1px solid #e9e9ec; scroll-margin-top:70px; }
+.beaver-app .modal-section-title { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+.beaver-app .modal-section-title > span { display:flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; background:#1d1d1f; color:#fff; font-size:10px; }
+.beaver-app .modal-section-title h3 { margin:0; color:#1d1d1f; font-size:18px; font-weight:680; letter-spacing:-.025em; }
+.beaver-app .metric-card-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; border:1px solid #e8e8eb; background:#e8e8eb; }
+.beaver-app .metric-card { display:flex; flex-direction:column; gap:9px; min-height:85px; padding:16px 18px; background:#fafafa; }
+.beaver-app .metric-card small,.beaver-app .profile-fact-grid small { color:#99999e; font-size:10px; }
+.beaver-app .metric-card strong { color:#242428; font-size:19px; font-weight:650; letter-spacing:-.035em; }
+.beaver-app .profile-fact-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:#e8e8eb; border:1px solid #e8e8eb; }
+.beaver-app .profile-fact-grid article { display:flex; flex-direction:column; gap:8px; padding:17px 19px; background:#fafafa; }
+.beaver-app .profile-fact-grid strong { color:#444449; font-size:13px; line-height:1.65; font-weight:600; }
+.beaver-app .task-flow-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.beaver-app .task-flow-card { display:flex; flex-direction:column; min-width:0; padding:17px; border:1px solid #e8e8eb; border-radius:14px; background:#fbfbfc; }
+.beaver-app .task-flow-head { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; padding-bottom:13px; border-bottom:1px solid #e8e8eb; }
+.beaver-app .task-flow-head > div { display:flex; flex-direction:column; gap:6px; }
+.beaver-app .task-flow-head span { color:#99999e; font-size:10px; }
+.beaver-app .task-flow-head h4 { margin:0; color:#29292e; font-size:15px; }
+.beaver-app .task-flow-head > b { color:#a0a0a5; font-size:9px; font-weight:500; white-space:nowrap; }
+.beaver-app .task-step-list { display:flex; flex-direction:column; padding:13px 0; }
+.beaver-app .task-step { position:relative; display:grid; grid-template-columns:25px 1fr; gap:9px; align-items:center; min-height:38px; }
+.beaver-app .task-step > span { display:flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:#ededf0; color:#65656b; font-size:9px; }
+.beaver-app .task-step > strong { color:#515157; font-size:11px; font-weight:550; line-height:1.5; }
+.beaver-app .task-step > i { position:absolute; left:7px; bottom:-5px; color:#b1b1b7; font-size:10px; font-style:normal; }
+.beaver-app .task-flow-outcome { display:flex; flex-direction:column; gap:6px; margin-top:auto; padding-top:12px; border-top:1px solid #e8e8eb; }
+.beaver-app .task-flow-outcome span { color:#99999e; font-size:9px; }
+.beaver-app .task-flow-outcome strong { color:#45454b; font-size:11px; line-height:1.55; }
+.beaver-app .visual-flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.beaver-app .visual-flow-item { position:relative; min-height:135px; padding:17px; border:1px solid #e7e7ea; border-radius:13px; background:#fafafa; }
+.beaver-app .visual-flow-item > span { display:flex; align-items:center; justify-content:center; width:25px; height:25px; border-radius:50%; background:#1d1d1f; color:#fff; font-size:9px; }
+.beaver-app .visual-flow-item > div { margin-top:13px; }
+.beaver-app .visual-flow-item strong { color:#303035; font-size:12px; }
+.beaver-app .visual-flow-item p { margin:7px 0 0; color:#77777d; font-size:11px; line-height:1.6; }
+.beaver-app .visual-flow-item > i { position:absolute; top:50%; right:-14px; z-index:1; color:#9b9ba1; font-size:16px; font-style:normal; transform:translateY(-50%); }
+.beaver-app .detail-feature-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; border:1px solid #e8e8eb; background:#e8e8eb; }
+.beaver-app .detail-feature { min-height:130px; padding:17px; background:#fafafa; }
+.beaver-app .detail-feature > span { color:#a0a0a5; font-size:10px; }
+.beaver-app .detail-feature h4 { margin:12px 0 0; color:#333338; font-size:13px; }
+.beaver-app .detail-feature p { margin:8px 0 0; color:#77777d; font-size:11px; line-height:1.65; }
+.beaver-app .strength-boundary-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.beaver-app .strength-panel,.beaver-app .boundary-panel { padding:20px 22px; border-radius:14px; background:#f5f5f6; }
+.beaver-app .boundary-panel { background:#f8f8f9; }
+.beaver-app .strength-panel h4,.beaver-app .boundary-panel h4 { margin:0 0 14px; color:#303035; font-size:14px; }
+.beaver-app .strength-panel ul,.beaver-app .boundary-panel ul { display:flex; flex-direction:column; gap:10px; margin:0; padding-left:17px; color:#64646a; font-size:11px; line-height:1.7; }
+.beaver-app .beaver-takeaway { padding:21px; border-radius:15px; background:#f4f4f6; }
+.beaver-app .beaver-takeaway > p { margin:0; color:#303035; font-size:15px; line-height:1.75; font-weight:600; }
+.beaver-app .beaver-question-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:18px; }
+.beaver-app .beaver-question-grid article { display:flex; flex-direction:column; gap:10px; padding:15px; border:1px solid #e4e4e7; border-radius:11px; background:#fff; }
+.beaver-app .beaver-question-grid span { color:#a0a0a5; font-size:10px; }
+.beaver-app .beaver-question-grid strong { color:#5c5c62; font-size:11px; font-weight:550; line-height:1.65; }
+.beaver-app .modal-source-section { border-bottom:0; }
+.beaver-app .modal-source-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; border:1px solid #e8e8eb; background:#e8e8eb; }
+.beaver-app .modal-source-grid a { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:15px 17px; background:#fafafa; color:#55555b; font-size:11px; }
+.beaver-app .modal-source-grid a:hover { background:#f1f1f3; color:#1d1d1f; }
+.beaver-app .modal-source-grid a strong { color:#88888e; font-size:10px; font-weight:550; white-space:nowrap; }
+@media(max-width:1050px) {
+  .beaver-app .competitor-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .beaver-app .focus-grid-v2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .beaver-app .task-flow-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .beaver-app .visual-flow { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .beaver-app .visual-flow-item > i { display:none; }
+  .beaver-app .detail-feature-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:760px) {
+  .beaver-app .competitor-page { padding:25px 22px 60px; }
+  .beaver-app .competitor-heading { padding:55px 0 36px; }
+  .beaver-app .competitor-heading h1 { font-size:53px; }
+  .beaver-app .competitor-intro { font-size:14px; }
+  .beaver-app .research-route { display:flex; overflow-x:auto; gap:0; padding-bottom:18px; scrollbar-width:thin; }
+  .beaver-app .route-node { flex:0 0 145px; }
+  .beaver-app .route-hint { font-size:10px; }
+  .beaver-app .research-content { padding-top:27px; }
+  .beaver-app .panel-heading-row { align-items:flex-start; margin-bottom:27px; }
+  .beaver-app .panel-heading-row h2 { font-size:38px; }
+  .beaver-app .panel-lead { font-size:13px; }
+  .beaver-app .landscape-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 0; }
+  .beaver-app .landscape-stat { padding:0 13px; }
+  .beaver-app .landscape-stat:nth-child(odd) { padding-left:0; border-left:0; }
+  .beaver-app .landscape-stat strong { font-size:34px; }
+  .beaver-app .market-signal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .beaver-app .market-signal { min-height:125px; padding:17px 14px; }
+  .beaver-app .market-signal strong { font-size:26px; }
+  .beaver-app .route-category { grid-template-columns:1fr 45px; }
+  .beaver-app .route-category-arrow { grid-column:1/-1; text-align:left; }
+  .beaver-app .database-controls { align-items:stretch; flex-direction:column; }
+  .beaver-app .competitor-search { width:100%; }
+  .beaver-app .competitor-card-grid,.beaver-app .focus-grid-v2 { grid-template-columns:1fr; }
+  .beaver-app .competitor-card-visual { height:210px; }
+  .beaver-app .memo-feature-v2 { grid-template-columns:1fr; }
+  .beaver-app .memo-feature-image,.beaver-app .memo-feature-image img { min-height:230px; height:230px; }
+  .beaver-app .memo-feature-copy { padding:25px; }
+  .beaver-app .memo-feature-copy h3 { font-size:60px; }
+  .beaver-app .competitor-modal-backdrop { padding:8px; align-items:flex-end; }
+  .beaver-app .competitor-modal-v2 { max-height:94vh; padding:0 17px 25px; border-radius:19px 19px 10px 10px; }
+  .beaver-app .modal-close-v2 { top:10px; margin-top:10px; margin-right:-7px; }
+  .beaver-app .modal-hero-v2 { grid-template-columns:1fr; gap:19px; padding:54px 0 24px; }
+  .beaver-app .modal-hero-visual { height:225px; }
+  .beaver-app .modal-hero-copy { padding-right:0; }
+  .beaver-app .modal-hero-copy h2 { font-size:43px; }
+  .beaver-app .modal-positioning { font-size:14px; }
+  .beaver-app .modal-jump-nav { top:0; gap:5px; }
+  .beaver-app .modal-jump-nav a { padding:7px 10px; font-size:10px; }
+  .beaver-app .metric-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .beaver-app .profile-fact-grid { grid-template-columns:1fr; }
+  .beaver-app .task-flow-grid,.beaver-app .visual-flow,.beaver-app .strength-boundary-grid,.beaver-app .beaver-question-grid,.beaver-app .modal-source-grid { grid-template-columns:1fr; }
+  .beaver-app .detail-feature-grid { grid-template-columns:1fr 1fr; }
+  .beaver-app .visual-flow-item { min-height:110px; }
+  .beaver-app .modal-section-v2 { padding:24px 0; }
+  .beaver-app .modal-section-title h3 { font-size:16px; }
+}
+
+
+/* One visual for every competitor: official product image or explicit research schematic */
+.beaver-app .product-photo { position:relative; display:flex; align-items:center; justify-content:center; width:100%; height:100%; min-height:170px; overflow:hidden; background:radial-gradient(circle at 50% 42%,#fff 0,#f2f2f4 72%); }
+.beaver-app .product-photo > img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; mix-blend-mode:multiply; }
+.beaver-app .product-visual-label { position:absolute; left:12px; bottom:11px; padding:5px 8px; border:1px solid rgba(220,220,224,.9); border-radius:20px; background:rgba(255,255,255,.88); color:#777980; font-size:9px; line-height:1; }
+.beaver-app .product-placeholder { position:relative; display:flex; flex-direction:column; align-items:stretch; justify-content:space-between; width:100%; height:100%; min-height:170px; overflow:hidden; padding:13px 15px 12px; color:#8a8d94; background:radial-gradient(circle at 50% 40%,#fff 0,#f1f1f3 78%); }
+.beaver-app .product-art-overline { display:flex; justify-content:space-between; gap:10px; color:#a0a2a8; font-size:8px; letter-spacing:.12em; line-height:1.3; }
+.beaver-app .product-art-overline span:last-child { color:#777a82; letter-spacing:0; white-space:nowrap; }
+.beaver-app .schematic-svg { display:block; flex:1 1 auto; width:100%; min-height:105px; max-height:220px; overflow:visible; }
+.beaver-app .product-art-caption { display:flex; flex-direction:column; align-items:flex-start; gap:3px; padding-top:5px; }
+.beaver-app .product-art-caption strong { color:#50535a; font-size:12px; font-weight:650; }
+.beaver-app .product-art-caption small { color:#7e8188; font-size:9px; line-height:1.4; }
+.beaver-app .product-art-caption > span { color:#a0a2a8; font-size:8px; line-height:1.3; }
+.beaver-app .humanoid-art .schematic-svg,.beaver-app .mobile-art .schematic-svg,.beaver-app .adjacent-art .schematic-svg { max-width:370px; align-self:center; }
+.beaver-app .platform-art { background:linear-gradient(145deg,#f8f8f9,#ededf0); }
+.beaver-app .platform-art .schematic-svg { max-width:390px; align-self:center; }
+.beaver-app .competitor-card-visual > .product-photo > img { object-fit:contain; }
+.beaver-app .competitor-card-visual > .product-photo { height:100%; }
+.beaver-app .focus-card-image > .product-photo { height:100%; }
+.beaver-app .focus-card-image > .product-photo > img { object-fit:contain; }
+.beaver-app .modal-hero-visual > .product-photo { height:100%; }
+.beaver-app .modal-hero-visual > .product-photo > img { object-fit:contain; }
+.beaver-app .memo-feature-image .product-photo { min-height:410px; }
+.beaver-app .memo-feature-image .product-photo > img { min-height:410px; object-fit:cover; }
+.beaver-app .competitor-card-visual .product-placeholder { min-height:220px; }
+.beaver-app .focus-card-image .product-placeholder { min-height:175px; padding:10px 12px 9px; }
+.beaver-app .focus-card-image .product-art-overline { font-size:7px; }
+.beaver-app .focus-card-image .product-art-caption strong { font-size:11px; }
+.beaver-app .focus-card-image .product-art-caption small { font-size:8px; }
+.beaver-app .focus-card-image .product-art-caption > span { display:none; }
+.beaver-app .modal-hero-visual .product-placeholder { min-height:340px; padding:20px 22px 18px; }
+.beaver-app .modal-hero-visual .product-art-overline { font-size:9px; }
+.beaver-app .modal-hero-visual .schematic-svg { max-height:255px; }
+.beaver-app .modal-hero-visual .product-art-caption strong { font-size:15px; }
+.beaver-app .modal-hero-visual .product-art-caption small { font-size:11px; }
+.beaver-app .modal-hero-visual .product-art-caption > span { font-size:9px; }
+@media(max-width:760px) {
+  .beaver-app .product-placeholder { padding:10px 11px 9px; }
+  .beaver-app .product-art-overline { font-size:7px; }
+  .beaver-app .schematic-svg { min-height:100px; }
+  .beaver-app .modal-hero-visual .product-placeholder { min-height:225px; padding:13px; }
+  .beaver-app .modal-hero-visual .schematic-svg { max-height:155px; }
+  .beaver-app .memo-feature-image .product-photo,.beaver-app .memo-feature-image .product-photo > img { min-height:230px; }
+}

@@ -24,8 +24,8 @@ export const fields:Field[]=[
     block("品牌合作提案",["spring-festival-ip","march-voucher"]),
   ]},
   {id:"independent",name:"独立项目",focus:["awoo-here","beaver"],modules:[
-    block("生活应用与研究",["awoo-here","beaver","party-playground"]),
-    block("工作工具与个人网站",["weekflow","preface","yue-studio"]),
+    block("生活应用与研究",["awoo-here","beaver"]),
+    block("更多独立项目",["party-playground","weekflow","preface","yue-studio"]),
   ]},
   {id:"visual",name:"视觉与交互",focus:["city-posters","moon-odyssey"],modules:[
     block("信息设计与光影叙事",["city-posters","moon-odyssey"]),
@@ -58,7 +58,7 @@ export function catalogue(category:string,query:string){
     const modules=f.modules.map(m=>({...m,ids:m.ids.filter(id=>{
       if(!term)return true;
       const item=entry(id);
-      return [m.label,item.category,item.title,item.desc,item.label,item.text,hasDemo(id)?"HTML 交互原型":"",important.has(id)?"重点项目":""].some(v=>v.toLowerCase().includes(term));
+      return [m.label,item.category,item.title,item.desc,item.label,item.text,id==="beaver"?"网站 竞品地图 机器人":hasDemo(id)?"HTML 交互原型":"",important.has(id)?"重点项目":""].some(v=>v.toLowerCase().includes(term));
     })})).filter(m=>m.ids.length);
     return {...f,modules,count:modules.reduce((s,m)=>s+m.ids.length,0)};
   }).filter(f=>f.count);

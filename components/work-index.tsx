@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowUp, ArrowUpRight, AppWindow, ArrowRight, FileCheck2, ScanLine, ClipboardCheck } from "lucide-react";
+import { ProjectBrand } from "@/components/project-brand";
+import { Globe, ArrowDown, ArrowUp, ArrowUpRight, AppWindow, ArrowRight, FileCheck2, ScanLine, ClipboardCheck } from "lucide-react";
 import { bookNumber, creativeById } from "@/lib/creative-cases";
 import { entry, important, opening, fieldHrefByName, catalogue, type Entry } from "@/lib/work-index";
 import { hasDemo } from "@/lib/prototypes";
@@ -11,16 +12,21 @@ type Field=ReturnType<typeof catalogue>["matched"][number];
 const captions:Record<string,string>={
   "commerce-insights":"全年经营保持平稳，11 月首周售出 2.15 万件。",
   "just-go":"32.05 万篇活动笔记 · 累计曝光 60.1 亿",
-  "awoo-here":"多猫日常、健康记录与一间像素小窝",
+  "awoo-here":"记录多只猫的日常与健康变化，为每只猫布置一间像素小窝。",
   "city-posters":"从哥本哈根的街道到一组阅读海报",
   "visitor-center":"临水旧建筑的改造与参观动线",
   "ai-gift-series":"从点亮三款到五款，用户在哪里停下？",
   "honor-orders":"拆开三种订单来源，追踪四类权益的交付",
-  "beaver":"从家庭空间与日常动线研究家用机器人",
+  "beaver":"对比 24 款机器人与 9 个模型及平台，研究家庭场景中的产品机会。",
+  "party-playground":"从人数推荐到多人房间，帮朋友快速开始一局游戏。",
+  "weekflow":"用一份任务清单同步日历、进度和每周复盘。",
+  "preface":"按岗位整理项目经历、面试准备和投递进度。",
+  "yue-studio":"把产品、运营、设计和建筑作品收进同一个站点。",
   "moon-odyssey":"用舞台光影讲述四幕中秋神话",
 };
 function Cover({item}:{item:Entry}){
-  if(item.story && !["beaver","honor-upgrade"].includes(item.id))return <TileArt item={item.story}/>;
+  if(item.category==="独立项目")return <ProjectBrand id={item.id} title={item.title}/>;
+  if(item.story && item.id!=="honor-upgrade")return <TileArt item={item.story}/>;
   let art;
   switch(item.id){
     case "commerce-insights":art=<div className="wi-ledger">
@@ -30,19 +36,12 @@ function Cover({item}:{item:Entry}){
     </div>;break;
     case "honor-orders":art=<div className="wi-steps"><span><FileCheck2/>订单录入</span><ArrowRight/><span><ScanLine/>跟进处理</span><ArrowRight/><span><ClipboardCheck/>交付留痕</span></div>;break;
     case "ai-gift-series":art=<CollectionArt group="gifts"/>;break;
-    case "awoo-here":art=<><img className="wi-cat" src="/plates/awoo.svg" alt=""/><img className="wi-cat-icon" src="/plates/awoo.png" alt=""/></>;break;
-    case "beaver": art=<div className="wi-research">
-      <svg viewBox="0 0 350 160" fill="none" aria-hidden="true">
-        <g stroke="currentColor" strokeWidth="2.8"><path d="M28 139V22H321V139H159M94 139H28M104 22V67M104 98V139M234 22V92H265M294 92H321"/>
-        <path strokeWidth="1" d="M29 84H63V138H29M30 23H60V72H30M239 30H280V72H239ZM304 114H319V137H304ZM156 61V132A62 62 0 0 1 94 139M149 74H208V32H149Z"/></g>
-        <path d="M59 51H84V82H126V105H197Q221 105 221 126H277V58H304" stroke="#d59f50" strokeDasharray="5 4" strokeWidth="2.7" />
-        <g fill="#d59f50"><circle cx="59" cy="51" r="5"/><circle cx="304" cy="58" r="5"/><circle cx="126" cy="105" r="5"/></g>
-      </svg></div>;break;
     default:art=null;
   }
   return <div className={"ys-art wi-illustration art-"+item.id} aria-hidden="true"><IndexCover id={item.id} name={item.title}>{art}</IndexCover></div>
 }
 function DemoMark({id}:{id:string}){
+  if(id==="beaver")return <span className="wi-demo"><Globe size={14}/>网站</span>;
   return hasDemo(id)?<span className="wi-demo"><AppWindow size={14}/>原型</span>:null;
 }
 function Card({id,overall=false}:{id:string;overall?:boolean}){
@@ -123,6 +122,12 @@ function Subject({field}:{field:Field}){
     {field.modules.map(m=>{
       const rest=m.ids.filter(id=>!field.focus.includes(id));
       if(!rest.length)return null;
+      if(field.id==="independent")return <section className="wi-submodule" key={m.label}>
+        <div className="wi-subhead"><h2>{m.label}</h2></div>
+        <div className={"wi-support side-projects count-"+rest.length}>
+          {rest.map(id=><Card key={id} id={id}/>)}
+        </div>
+      </section>;
       const visual=field.id==="visual";
       const leads=visual||arch?rest:rest.filter(id=>important.has(id)||id==="channel-content"||id==="official-pk"||id==="party-playground");
       const small=rest.filter(id=>!leads.includes(id));

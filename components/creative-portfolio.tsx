@@ -1,3 +1,4 @@
+import { BeaverPreview } from "@/components/beaver-preview";
 import { PrototypeView } from "@/components/prototype-view";
 import { prototypes } from "@/lib/prototypes";
 import { bookNumber, type CreativeCase, type Discipline, type Plate, creativeCases, disciplineOf, fieldHref, platesFor } from "@/lib/creative-cases";
@@ -104,7 +105,7 @@ export function StoryDetail({item}:{item:CreativeCase}) {
       {item.stats&&<dl className="yc-stats">{item.stats.map(([value,label])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
       {item.field==="architecture"&&<nav className="wi-series" aria-label="建筑作品顺序">{siblings.map(s=><a key={s.id} aria-current={s===item?"page":undefined} href={path(s)}>{bookNumber(s.id)||"研究"} {s.name.split(" · ")[0]}</a>)}</nav>}
       {item.footnote&&<p className="ys-note">{item.footnote}</p>}
-      <PrototypeView items={prototypes[item.id]}/>
+      {item.id==="beaver"?<BeaverPreview/>:<PrototypeView items={prototypes[item.id]}/>}
       <div className="ys-body">
         <aside><nav aria-label="章节目录">{item.parts.map((part,i)=><a key={i} href={"#part-"+(i+1)}>{part.title}</a>)}</nav></aside>
         <div className="ys-parts">

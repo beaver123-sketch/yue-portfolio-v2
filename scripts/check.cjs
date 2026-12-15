@@ -41,3 +41,9 @@ for(const id in prototypes){
 console.log({workCount,slots:keys.length,art:art.length,projectsWithHTML:Object.keys(prototypes).length,demos,missing:blanks.length,plain})
 console.log(blanks.join(', '))
 
+const {robots,platforms,focusIds,comparisonIds}=load('@/lib/beaver/competitor-data');
+const bs=new Set([...robots,...platforms].map(x=>x.id));
+assert.equal(bs.size,robots.length+platforms.length);
+assert([...focusIds,...comparisonIds].every(id=>bs.has(id)));
+assert.equal(entry("beaver").story.link[1],"/beaver");
+console.log("Beaver",robots.length,"products",platforms.length,"platforms",comparisonIds.length,"compared")

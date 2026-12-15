@@ -35,3 +35,13 @@
 | 项目配图与交互演示 | lib/photo-registry.ts、lib/prototypes.ts、public/plates、public/demos |
 
 本地预览使用 Node.js 24，解压后在 package.json 所在目录依次运行 npm install 和 npm run dev，打开 http://localhost:3000/portfolio 。没有生产环境变量也能浏览内置图片和原型。上传后的云端图片独立保存在 Blob，源码归档不含云端数据、私密工作台、管理口令、依赖目录或构建缓存。
+
+## Beaver 研究站
+
+- 独立首页 https://yue-portfolio-v2.vercel.app/beaver
+- 竞品地图 https://yue-portfolio-v2.vercel.app/beaver/competitors
+- 作品集案例 https://yue-portfolio-v2.vercel.app/portfolio/beaver
+
+集成版本来自 beaver123-sketch/beaver-embodied-ai 的 dev 分支，原始提交为 12b17f731d8a6db81cefe5e026b73d09f620820f。页面位于 app/beaver，交互组件位于 components/beaver，竞品内容位于 lib/beaver/competitor-data.ts。研究站和作品集在此仓库一起部署。原仓库的后续变更需要单独合并。部分官方产品图片从原站引用，加载失败时使用内置示意图。
+
+独立项目封面由 components/project-brand.tsx 和 app/work-index.css 维护，管理页上传的自定义封面优先显示。
