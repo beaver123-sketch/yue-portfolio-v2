@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { StudioFrame, StudioLink } from "@/components/studio";
+import Image from "next/image";
+import styles from "./about.module.css";
 
 export const metadata: Metadata = {
   title: "关于",
@@ -39,15 +41,22 @@ const cards = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(m
 export default function About() {
   return <StudioFrame active="/about">
     <div className="studio-shell studio-about">
-      <h1>我是张悦<span className="studio-period">。</span></h1>
-      <p className="studio-about-lead">产品经理 / 独立创作者</p>
-      <div style={{ maxWidth: 780, marginTop: 24, display: "grid", gap: 14 }}>
-        <p style={{ fontSize: "clamp(16px, 1.6vw, 20px)", lineHeight: 1.85 }}>从建筑设计到内容运营，再到互联网产品，我一直在探索同一个问题：如何理解人的真实需求，并把复杂的问题变成清晰、可用的产品。</p>
-        <p style={{ fontSize: 15, lineHeight: 1.8, color: "#5e625a" }}>商业化增长 · 平台产品 · 用户体验 · AI 与独立应用</p>
-        <div className="studio-detail-actions" style={{ marginTop: 8 }}>
-          <StudioLink href="/portfolio" filled>浏览代表作品</StudioLink>
-          <StudioLink href="/tools">探索工具箱</StudioLink>
+      <div className={styles.hero}>
+        <div className={styles.intro}>
+          <h1>我是张悦<span className="studio-period">。</span></h1>
+          <p className="studio-about-lead">产品经理 / 独立创作者</p>
+          <div style={{ maxWidth: 780, marginTop: 24, display: "grid", gap: 14 }}>
+            <p style={{ fontSize: "clamp(16px, 1.6vw, 20px)", lineHeight: 1.85 }}>从建筑设计到内容运营，再到互联网产品，我一直在探索同一个问题：如何理解人的真实需求，并把复杂的问题变成清晰、可用的产品。</p>
+            <p style={{ fontSize: 15, lineHeight: 1.8, color: "#5e625a" }}>商业化增长 · 平台产品 · 用户体验 · AI 与独立应用</p>
+            <div className="studio-detail-actions" style={{ marginTop: 8 }}>
+              <StudioLink href="/portfolio" filled>浏览代表作品</StudioLink>
+              <StudioLink href="/tools">探索工具箱</StudioLink>
+            </div>
+          </div>
         </div>
+        <figure className={styles.portrait}>
+          <Image src="/about/yue-portrait.webp" alt="张悦在展览空间参观时的照片" width={1364} height={2048} unoptimized priority sizes="(max-width: 720px) 320px, 350px" />
+        </figure>
       </div>
       <div className="studio-about-lines">
         <section>

@@ -1,0 +1,24 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 100px);
+}
+.intro { min-width: 0; }
+.portrait {
+  width: 100%;
+  max-width: 350px;
+  justify-self: end;
+  margin: 0;
+  overflow: hidden;
+  background: #edeae2;
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 720px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .portrait { justify-self: start; max-width: 320px; }
+}
