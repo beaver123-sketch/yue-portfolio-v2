@@ -1,0 +1,1 @@
+{"framework":"nextjs","buildCommand":"npm run build","headers":[{"source":"/demos/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Content-Security-Policy","value":"default-src 'none'; sandbox"}]}]}
