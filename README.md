@@ -11,3 +11,27 @@
 - /portfolio?edit=1 可登录配图管理。生产环境通过 PORTFOLIO_EDITOR_PASSWORD 配置随机管理口令（至少 24 字符），登录 8 小时后失效。口令只保存在 Vercel 环境变量中。轮换后重新部署生效。
 - 上传功能需要为项目连接公开的 Vercel Blob 存储，配置 BLOB_READ_WRITE_TOKEN。上传的图片对访客公开，只上传已经脱敏、适合展示的材料。移除替换图后恢复内置图。
 - 不要提交环境变量、个人档案、工作台数据或原始资料包。
+
+## 在对话中继续更新
+
+正式站 https://yue-portfolio-v2.vercel.app/portfolio
+
+源码仓库 https://github.com/beaver123-sketch/yue-portfolio-v2
+
+可以把下面这段话发到新对话中，并附上修改说明或截图。
+
+> 继续优化 Yue Studio 新版作品集。先读取 beaver123-sketch/yue-portfolio-v2 的 main 分支，比较我提供的压缩包与线上版本，只改本次指定内容，保留其余更新。完成后检查目录、详情、图片与原型，提交到 main 并核实正式站。若当前对话没有仓库权限，先基于我上传的源码包修改并返回新版压缩包。
+
+### 内容入口
+
+| 需要修改的部分 | 文件 |
+| --- | --- |
+| 首页精选和工具箱 | app/page.tsx、lib/studio-content.ts |
+| 作品分类、优先级、关键词检索 | lib/work-index.ts |
+| 代表作品卡片与图表 | components/work-index.tsx、app/work-index.css |
+| 商城、礼物案例及图表 | lib/product-cases.ts、components/product-portfolio.tsx、components/case-exhibits.tsx |
+| 运营、视觉与建筑案例 | lib/creative-cases.ts、components/creative-portfolio.tsx |
+| 平台功能与独立项目 | lib/extended-work.ts、lib/studio-content.ts |
+| 项目配图与交互演示 | lib/photo-registry.ts、lib/prototypes.ts、public/plates、public/demos |
+
+本地预览使用 Node.js 24，解压后在 package.json 所在目录依次运行 npm install 和 npm run dev，打开 http://localhost:3000/portfolio 。没有生产环境变量也能浏览内置图片和原型。上传后的云端图片独立保存在 Blob，源码归档不含云端数据、私密工作台、管理口令、依赖目录或构建缓存。

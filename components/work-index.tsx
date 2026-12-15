@@ -9,7 +9,7 @@ import { CollectionArt } from "@/components/portfolio-art";
 const link=(id:string)=>"/portfolio/"+id;
 type Field=ReturnType<typeof catalogue>["matched"][number];
 const captions:Record<string,string>={
-  "commerce-insights":"卖得更多，为什么金币消费反而下降？",
+  "commerce-insights":"全年经营保持平稳，11 月首周售出 2.15 万件。",
   "just-go":"32.05 万篇活动笔记 · 累计曝光 60.1 亿",
   "awoo-here":"多猫日常、健康记录与一间像素小窝",
   "city-posters":"从哥本哈根的街道到一组阅读海报",
@@ -24,9 +24,9 @@ function Cover({item}:{item:Entry}){
   let art;
   switch(item.id){
     case "commerce-insights":art=<div className="wi-ledger">
-      <div><span>11 月商城</span><span>环比变化</span></div>
-      <div><label>商品销量</label><i><em/></i><strong>+13.13%</strong></div>
-      <div><label>金币消费</label><i><em/></i><strong>−5.54%</strong></div>
+      <div><span>11 月首周</span><span>较前一周</span></div>
+      <div><span>商品销量</span><i><em/></i><strong>+30.0%</strong></div>
+      <div><span>金币消费</span><i><em/></i><strong>+15.34%</strong></div>
     </div>;break;
     case "honor-orders":art=<div className="wi-steps"><span><FileCheck2/>订单录入</span><ArrowRight/><span><ScanLine/>跟进处理</span><ArrowRight/><span><ClipboardCheck/>交付留痕</span></div>;break;
     case "ai-gift-series":art=<CollectionArt group="gifts"/>;break;

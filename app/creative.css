@@ -29,17 +29,11 @@
 .art-moon-odyssey>img:not(.ys-live-cover) { object-fit:cover; }
 .art-zhishi { background:#f8f4e9; }
 .art-zhishi>img:not(.ys-live-cover) { width:90%; }
-.art-city-posters,.art-brand-visuals,.art-little-escape { gap:3.8%; background:#e6ebf1; }
-.art-city-posters>img:not(.ys-live-cover),.art-brand-visuals>img:not(.ys-live-cover),.art-little-escape>img:not(.ys-live-cover) { object-fit:contain; width:26%; height:auto; box-shadow:0 .75rem 1.3rem #18294c1c; }
-.art-brand-visuals { background:#f2edeb; gap:2.5%; }
-.art-brand-visuals>img:not(.ys-live-cover) { width:28.5%; }
+.art-city-posters,.art-little-escape { gap:3.8%; background:#e6ebf1; }
+.art-city-posters>img:not(.ys-live-cover),.art-little-escape>img:not(.ys-live-cover) { object-fit:contain; width:26%; height:auto; box-shadow:0 .75rem 1.3rem #18294c1c; }
 .art-little-escape { background:#f6e9e2; align-items:start; gap:6%; }
 .art-little-escape>img:not(.ys-live-cover) { margin-top:5%; width:31%; border-radius:5% 5% 0 0; }
 .art-little-escape>img:nth-child(2) { margin-top:12%; }
-.art-maoyisheng { background:#873932; color:#fff7ea; }
-.ys-typeset { width:74%; text-align:center; }
-.ys-typeset b { display:block; padding:8% 0; margin-bottom:6%; border-block:1px solid #ffffff80; font-family:"Songti SC",SimSun,serif; font-size:clamp(2rem,3.6vw,3.2rem); letter-spacing:.13em; }
-.ys-typeset span { font-size:.87rem; letter-spacing:.075em; }
 .architecture .art-market-research { background:#e5ebe2; color:#364939; }
 .ys-research-figure { display:flex; width:86%; justify-content:center; }
 .ys-research-figure span { display:grid; place-content:center; justify-items:center; gap:.7rem; border:1px solid #4a6456a1; font-size:clamp(1rem,1.5vw,1.2rem); width:36%; aspect-ratio:1; border-radius:50%; }
@@ -232,7 +226,6 @@ body:has(.ys-edit-dialog[open]) { overflow:hidden; }
  .ys-story .yc-stats div+div { border:0; border-top:1px solid #0001; }
  .ys-story .yc-stats dd { font-size:1.34rem; }
  .ys-story .yc-stats dt { font-size:.94rem; }
- .ys-typeset b { font-size:2.2rem; }
  .ys-table :is(th,td) { padding:.66rem .25rem; }
 }
 @media(prefers-reduced-motion:reduce) { .ys-art img { transition:none; } }

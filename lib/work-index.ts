@@ -30,7 +30,6 @@ export const fields:Field[]=[
   {id:"visual",name:"视觉与交互",focus:["city-posters","moon-odyssey"],modules:[
     block("信息设计与光影叙事",["city-posters","moon-odyssey"]),
     block("界面与交互",["zhishi","little-escape"]),
-    block("商品视觉与主题海报",["brand-visuals","maoyisheng"]),
   ]},
   {id:"architecture",name:"建筑与空间",focus:bookOrder.slice(0,4),modules:[
     block("建筑设计",bookOrder.slice(0,4)),

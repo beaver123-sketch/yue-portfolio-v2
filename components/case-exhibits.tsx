@@ -23,15 +23,12 @@ function Bars({ title, rows, note }: {title:string; rows: [string,number,string]
 
 export function CaseExhibit({ type }: {type:Exhibit}) {
   switch (type) {
-    case "payment":return <Bars title="11 月较 10 月的变化" rows={[
-      ["总销量",13.13,"+13.13%"],["金币消费",-5.54,"−5.54%"],["日均销量",16.9,"+16.90%"],["日均金币消费",-2.39,"−2.39%"]
-    ]} note="10 月有 31 天，11 月有 30 天。按天计算后，金币消费的降幅有所缩小。"/>;
-    case "seasonal":return <figure className="yc-seasonal">
-      <h4>推荐套装销量净减少 430 件</h4>
-      <div className="yc-stacked" aria-label="其中万圣节套装占 98.84%"><span style={{width:"98.84%"}}>98.84%</span></div>
-      <div className="yc-key"><span>万圣节套装减少 425 件</span><span>其余 7 套减少 5 件</span></div>
-      <figcaption>其余 7 套的金币消费反而增长了 20.36%。评价常规入口，应再看同一批商品的曝光、点击和购买。</figcaption>
-    </figure>;
+    case "payment":return <Comparison columns={["全商城","10.25–10.31","11.01–11.07"]} rows={[
+      ["销量（件）","16,546","21,509"],["金币消费（万）","11,849.81","13,668.05"]
+    ]} note="两段各 7 天，按商品日明细汇总。销量增长约 30%，金币消费增长 15.34%。两项增幅均为全商城周度表现。"/>;
+    case "seasonal":return <Bars title="7 款常规套装 · 金币消费" rows={[
+      ["10 月",1061000,"106.1 万"],["11 月",1277000,"127.7 万"]
+    ]} note="两个月均剔除万圣节限定套装，按相同的 7 款常规商品比较。"/>;
     case "themes":return <Bars title="首次成交后第 8 至 14 天 · 金币消费指数" rows={[
       ["赤焰王冠",187.14,"187.14"],["蔚蓝承诺",100,"100.00"],["缤纷派对",40.95,"40.95"]
     ]} note="以蔚蓝承诺为 100。赤焰王冠比蔚蓝承诺多消耗 500.10 万金币，单是头像框就多了 546 万。其余三类合计反而更低。荣耀之巅只观察到一天金币成交，未参与比较。"/>;

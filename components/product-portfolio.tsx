@@ -68,10 +68,10 @@ function CaseLead({ item }: {item:ProductCase}) {
       <span className="yc-more">阅读完整案例</span>
     </div>
     {item.group==="mall" ? <div className="yc-mini-chart">
-      <b>11 月经营变化</b>
-      <div><span>销量</span><i style={{width:"70%"}}/><strong>+13.13%</strong></div>
-      <div><span>金币消费</span><i style={{width:"29.54%"}}/><strong>−5.54%</strong></div>
-      <small>与 10 月相比</small>
+      <b>11 月首周 · 商城表现</b>
+      <div><span>商品销量</span><i style={{width:"100%"}}/><strong>+30.0%</strong></div>
+      <div><span>金币消费</span><i style={{width:"51.13%"}}/><strong>+15.34%</strong></div>
+      <small>11 月 1–7 日与 10 月 25–31 日对比</small>
     </div> : <div className="yc-mini-chart">
       <b>海岛奇遇 · 点亮人数</b>
       <div><span>点亮 3 款</span><i style={{width:"74%"}}/><strong>563 人</strong></div>
@@ -121,6 +121,7 @@ export function ProductDetail({item}:{item:ProductCase}) {
   const siblings=inGroup(item.group);
   const next=siblings[(siblings.findIndex(other=>other.id===item.id)+1)%siblings.length];
   const slots=slotsFor(item);
+  const report=item.id==="commerce-insights";
   return <CasePhotos key={item.id} slug={item.id} total={slots.length} plates={slots.map(([id,label])=>({id,label}))}>
     <article className={"studio-shell yc-case "+item.group}>
       <div className="yc-row">
@@ -136,13 +137,14 @@ export function ProductDetail({item}:{item:ProductCase}) {
           {item.id==="commerce-insights"?"查看数据分析后台":"体验黑五交互原型"}</a>}
       </header>
       {item.stats && <dl className="yc-stats">{item.stats.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
-      <PrototypeView items={prototypes[item.id]}/>
+      {!report&&<PrototypeView items={prototypes[item.id]}/>}
       <PhotoSlot slot="cover" label={item.cover}/>
       <div className="yc-body">
         <aside><nav aria-label="案例章节">
           <b>案例目录</b>
           {item.chapters.map((chapter, index)=><a href={"#part-"+(index+1)} key={chapter.heading}>{chapter.heading}</a>)}
           <a href="#takeaway">{item.closing[0]}</a>
+          {report&&<a href="#prototype">经营月报与工具</a>}
         </nav></aside>
         <div className="yc-reading">
           {item.chapters.map((section, index) => {
@@ -157,6 +159,7 @@ export function ProductDetail({item}:{item:ProductCase}) {
           <PhotoAction bottom/>
         </div>
       </div>
+      {report&&<PrototypeView items={prototypes[item.id]}/>}
       <div className="yc-end"><a href={link(group.slug)}>返回{group.name}项目</a><a href={link(next.id)}><span>下一篇</span>{next.name}</a></div>
     </article>
   </CasePhotos>;
