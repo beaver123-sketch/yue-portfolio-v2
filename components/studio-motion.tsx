@@ -2,12 +2,52 @@
 
 import { useEffect, useRef } from "react";
 
+// Only animate newly seen, below-fold collections. Content never depends on the observer.
+function revealCards(root: HTMLElement) {
+  if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  if (reduced.matches) return;
+  const playing = new Set<Animation>();
+  const observer = new IntersectionObserver(entries => {
+    const rows = new Map<number, number>();
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      const { top } = entry.boundingClientRect;
+      if (top < 100 || reduced.matches || entry.target.matches(":focus-within, :target")) continue;
+      const row = Math.round(top);
+      const index = rows.get(row) ?? 0;
+      rows.set(row, index + 1);
+      const animation = entry.target.animate(
+        [{ opacity: .32, translate: "0 12px" }, { opacity: 1, translate: "0 0" }],
+        { duration: 360, delay: Math.min(index, 2) * 55, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }
+      );
+      playing.add(animation);
+      animation.onfinish = () => playing.delete(animation);
+    }
+  });
+  const cards = root.querySelectorAll(
+    ".studio-works-section li, .studio-tool-card, .wi-card, .wi-board, .wi-highlight, [data-light='cover']"
+  );
+  for (const card of cards) if (card.getBoundingClientRect().top >= innerHeight) observer.observe(card);
+  function stop() {
+    observer.disconnect();
+    playing.forEach(animation => animation.cancel());
+    playing.clear();
+    reduced.removeEventListener("change", stop);
+  }
+  reduced.addEventListener("change", stop);
+  return stop;
+}
+
 // The page stays fully visible and navigable without JS.
 export function StudioMotion() {
   const progress = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = document.getElementById("main");
     if (!root) return;
+    const mast = document.querySelector<HTMLElement>(".studio-mast");
+    const stopReveals = revealCards(root);
     const controller = new AbortController();
     const { signal } = controller;
     const fine = matchMedia("(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)");
@@ -25,12 +65,16 @@ export function StudioMotion() {
       frame = 0;
       if (layoutChanged) {
         layoutChanged = false;
+        mast?.toggleAttribute("data-compact", scrollY > 80);
+        mast?.toggleAttribute("data-scrolled", scrollY > innerHeight);
         const max = document.documentElement.scrollHeight - innerHeight;
         const ratio = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
         if (progress.current) progress.current.style.transform = "scaleX(" + ratio + ")";
+        // Align the reading marker with the compact header, including short screens.
+        const readingLine = Math.max(124, Math.min(innerHeight * .25, 210));
         let current: HTMLAnchorElement | undefined;
         for (const { link, target } of chapters) {
-          if (target && (target.getBoundingClientRect().top <= innerHeight * .28 || ratio === 1)) current = link;
+          if (target && (target.getBoundingClientRect().top <= readingLine || ratio === 1)) current = link;
         }
         for (const { link } of chapters) {
           if (link === current) {
@@ -89,7 +133,11 @@ export function StudioMotion() {
     const observer = new ResizeObserver(layout);
     observer.observe(root);
     if (menu) {
-      document.addEventListener("pointerdown", e => {
+      // Closing on click (after hit testing) avoids triggering content behind the menu.
+      document.addEventListener("click", e => {
+        if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+      }, { signal });
+      document.addEventListener("focusin", e => {
         if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
       }, { signal });
       document.addEventListener("keydown", e => {
@@ -101,6 +149,7 @@ export function StudioMotion() {
     }
     schedule();
     return () => {
+      stopReveals?.();
       controller.abort();
       observer.disconnect();
       cancelAnimationFrame(frame);

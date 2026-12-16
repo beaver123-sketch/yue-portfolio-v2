@@ -92,7 +92,7 @@
 .studio-tool-grid .studio-tool-card, .wi-index .wi-highlight {
   counter-increment: work; background: #fffdf9;
   border: 1px solid var(--line); border-radius: 8px;
-  transition: transform .42s var(--studio-ease), border-color .35s, box-shadow .35s;
+  transition: transform .2s ease-out, border-color .22s, box-shadow .22s;
 }
 .studio-tool-top svg { margin-left: auto; }
 .studio-tool-card p { font-size: 14px; line-height: 1.75; }
@@ -197,10 +197,10 @@
   .studio-tool-card, .wi-highlight { --shine-core: #e7b86530; --radius: 225px; }
   :is(.studio-tool-card,.wi-highlight)::after { z-index: -1; }
   .studio-tool-grid .studio-tool-card:hover, .wi-index .wi-highlight:hover {
-    border-color: #cdb58d; transform: translateY(-4px); box-shadow: 0 12px 24px -12px #75562927;
+    border-color: #cdb58d; transform: translateY(-2px); box-shadow: 0 10px 24px -12px #7556292e;
   }
-  .wi-card .ys-art, .wi-board .ys-art { transition: translate .45s var(--studio-ease), box-shadow .4s; }
-  :is(.wi-card,.wi-board):hover .ys-art { translate: 0 -3px; box-shadow: 0 14px 28px -15px #60491d40; }
+  .wi-card .ys-art, .wi-board .ys-art { transition: translate .22s ease-out, box-shadow .24s; }
+  :is(.wi-card,.wi-board):hover .ys-art { translate: 0 -2px; box-shadow: 0 14px 28px -15px #60491d40; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -252,3 +252,102 @@ body .beaver-app .wordmark::after { content: "."; color: var(--brass); }
 body .beaver-app :is(.module-panel,.tab-button:hover) { background: var(--soft); }
 body .beaver-app .primary-button:hover { background: var(--warm); }
 body .beaver-app a:focus-visible, body .beaver-app button:focus-visible { outline-color: var(--brass); }
+
+/* The outer mast keeps its space in the flow as the inner bar compacts. */
+html:has(.studio-mast) { --bar-height: 64px; }
+#main, #main :is(.wi-directory, .wi-field, .ys-part, .yc-reading section, #experience, #prototype) {
+  scroll-margin-top: calc(var(--bar-height) + 20px);
+}
+#main :is(a,button,input):focus-visible { scroll-margin-top: calc(var(--bar-height) + 10px); }
+.studio-brand { display: flex; align-items: center; gap: 10px; }
+.studio-brand .studio-wordmark { white-space: nowrap; }
+.skip-link:focus { z-index: 65; }
+.studio-mast {
+  position: sticky; top: 0; height: 82px; z-index: 40;
+  pointer-events: none;
+}
+.studio-bar {
+  pointer-events: auto; position: relative; isolation: isolate;
+}
+.studio-bar::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background-color: var(--page);
+  transition: background-color .23s, box-shadow .23s;
+}
+.studio-header { transition: min-height .23s var(--studio-ease); }
+.studio-header::after { transition: opacity .2s; }
+.studio-mast[data-compact] .studio-header { min-height: var(--bar-height); }
+.studio-mast[data-compact] .studio-header::after { opacity: 0; }
+.studio-mast[data-compact] .studio-bar::before {
+  box-shadow: 0 1px 0 #9c793527, 0 6px 22px #54412108;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .studio-mast[data-compact] .studio-bar::before {
+    background-color: #fcfbf8e8;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+}
+.studio-mobile-menu .studio-mobile-nav {
+  top: 100%; max-height: calc(100dvh - 72px); overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.studio-mast .studio-mobile-nav a { min-height: 46px; }
+.studio-mast .studio-mobile-nav a[aria-current] { color: var(--warm); }
+.studio-mast .studio-mobile-menu[open] .studio-mobile-nav { animation-duration: .2s; }
+@media (min-width: 901px) {
+  .yc-body aside nav { top: calc(var(--bar-height) + 28px); }
+}
+@media (min-width: 1021px) {
+  .ys-body aside nav { top: calc(var(--bar-height) + 28px); }
+}
+@media (max-width: 650px) {
+  html:has(.studio-mast) { --bar-height: 58px; }
+  .studio-mast { height: 72px; }
+}
+.studio-back {
+  display: grid; place-items: center; position: fixed; z-index: 32;
+  right: max(14px, env(safe-area-inset-right), min(24px, 2vw));
+  bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #fffdf8f5; color: var(--warm); border: 1px solid #ddcdb6;
+  box-shadow: 0 4px 18px #55341312;
+  visibility: hidden; opacity: 0; transform: translateY(6px);
+  transition: opacity .2s, transform .22s var(--studio-ease), color .18s,
+              background-color .18s, border-color .18s, visibility 0s .22s;
+}
+.studio-mast[data-scrolled] .studio-back {
+  visibility: visible; opacity: 1; transform: translateY(0); transition-delay: 0s;
+}
+body:has(.studio-mobile-menu[open], dialog[open], .demo-box.expanded, .beaver-preview.is-open, input:focus) .studio-mast .studio-back {
+  visibility: hidden; opacity: 0; pointer-events: none; transition-delay: 0s;
+}
+@media (hover:hover) and (pointer:fine) {
+  .studio-mast[data-scrolled] .studio-back:hover {
+    transform: translateY(-2px); background: var(--warm); color: white; border-color: var(--warm);
+  }
+  .studio-cta, .studio-workspace-link { transition-duration: .18s; }
+  .studio-project-row:is(:hover,:focus-visible) .studio-project-title { transform: translateX(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-back, .studio-mast[data-scrolled] .studio-back:hover { transition-delay: 0s; transform: none; }
+  .studio-project-row:is(:hover,:focus-visible) .studio-project-title { transform: none; }
+}
+/* Narrow screens have no outer gutter for the button. Reserve its slot in the bar. */
+@media (max-width: 1120px) {
+  .studio-back {
+    position: static; flex: none; width: 40px; height: 40px;
+    box-shadow: none; background: transparent; border-color: transparent;
+  }
+  .studio-back svg { border: 1px solid #ddcdb6; border-radius: 50%; width: 31px; height: 31px; padding: 5px; }
+  .studio-desktop-nav { margin-left: 0; }
+}
+@media (max-width: 380px) {
+  .studio-brand { gap: 2px; }
+  .studio-brand .studio-wordmark { font-size: 17px; }
+  .studio-header-actions { gap: 2px; }
+  .studio-workspace-link { gap: 4px; padding-inline: 7px; }
+}
+@media print {
+  .studio-mast { height: auto; position: static; }
+  .studio-back { display: none; }
+}

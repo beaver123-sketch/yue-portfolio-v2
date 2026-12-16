@@ -1,5 +1,5 @@
 import { StudioMotion } from "./studio-motion";
-import { ArrowUpRight, Search } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Search } from "lucide-react";
 import { oldStudio, type Tool, type Work } from "@/lib/studio-content";
 
 const pages = [
@@ -25,7 +25,12 @@ function StudioNav({ active, className }: { active: string; className: string })
 
 function StudioHeader({ active }: { active: string }) {
   return <header className="studio-header studio-shell">
-    <Wordmark />
+    <div className="studio-brand">
+      <Wordmark />
+      <a className="studio-back" href="#top" aria-label="回到顶部">
+        <ArrowUp size={19} strokeWidth={1.6} aria-hidden="true" />
+      </a>
+    </div>
     <StudioNav className="studio-desktop-nav" active={active} />
     <div className="studio-header-actions">
       <a href="/workspace" className="studio-workspace-link" aria-current={active === "/workspace" ? "page" : undefined}>Workspace <Arrow /></a>
@@ -51,7 +56,9 @@ function StudioFooter() {
 export function StudioFrame({ active, children }: { active: string; children: React.ReactNode }) {
   return <>
     <a href="#main" className="skip-link">跳到正文</a>
-    <StudioHeader active={active} />
+    <div className="studio-mast">
+      <div className="studio-bar"><StudioHeader active={active} /></div>
+    </div>
     <StudioMotion />
     <main id="main" tabIndex={-1}>{children}</main>
     <StudioFooter />
