@@ -51,8 +51,6 @@ export function StudioMotion() {
     const controller = new AbortController();
     const { signal } = controller;
     const fine = matchMedia("(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)");
-    const hero = root.querySelector<HTMLElement>(".studio-hero");
-    const art = hero?.querySelector<HTMLElement>(".studio-orbit");
     const chapters = Array.from(root.querySelectorAll<HTMLAnchorElement>("aside nav a[href^='#']"))
       .map(link => ({ link, target: document.getElementById(link.hash.slice(1)) }));
     const menu = document.querySelector<HTMLDetailsElement>(".studio-mobile-menu");
@@ -107,13 +105,6 @@ export function StudioMotion() {
       }
       for (const surface of lit) if (!next.has(surface)) surface.style.removeProperty("--light");
       lit = next;
-      if (hero && art) {
-        const box = hero.getBoundingClientRect();
-        const active = pointer && fine.matches && pointer.y >= box.top && pointer.y <= box.bottom;
-        const x = active && pointer ? (pointer.x - box.left) / box.width - .5 : 0;
-        const y = active && pointer ? (pointer.y - box.top) / box.height - .5 : 0;
-        art.style.transform = `perspective(800px) rotateX(${-14*y}deg) rotateY(${18*x}deg) rotateZ(${12*x}deg)`;
-      }
     };
     function schedule() { if (!frame) frame = requestAnimationFrame(paint); }
     function layout() { layoutChanged = true; schedule(); }
