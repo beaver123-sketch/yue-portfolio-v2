@@ -1,3 +1,4 @@
+import { Orbit } from "@/components/orbit";
 import { Arrow, SectionHeading, StudioFrame, StudioLink, ToolCard, WorkList } from "@/components/studio";
 import { creativeById, disciplineOf } from "@/lib/creative-cases";
 import { findCase } from "@/lib/product-cases";
@@ -22,8 +23,10 @@ export default function Home() {
   return <StudioFrame active="/">
     <section className="studio-shell studio-hero" aria-labelledby="studio-title">
       <div className="studio-hero-name">
-        <h1 id="studio-title">Yue Studio<span className="studio-period">.</span></h1>
+        <a className="studio-signature" href="/about">张悦 <i lang="en">Yue Zhang</i> <Arrow /></a>
+        <h1 id="studio-title">Yue <em>Studio</em><span className="studio-period">.</span></h1>
         <p>产品 <span>·</span> 设计 <span>·</span> AI</p>
+        <Orbit />
       </div>
       <div className="studio-hero-actions">
         <a className="studio-cta" href="/portfolio">探索作品 <Arrow /></a>

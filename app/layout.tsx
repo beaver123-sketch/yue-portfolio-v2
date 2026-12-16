@@ -4,6 +4,7 @@ import "./studio.css";
 import "./portfolio.css";
 import "./creative.css";
 import "./work-index.css";
+import "./finish.css";
 
 export const metadata: Metadata = {
   title: { default: "Yue Studio", template: "%s · Yue Studio" },
@@ -12,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="zh-CN"><body>{children}</body></html>;
+  return <html lang="zh-CN" data-scroll-behavior="smooth"><body>{children}</body></html>;
 }

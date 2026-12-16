@@ -49,7 +49,9 @@ export default function About() {
             <h1>张悦<span lang="en">Yue Zhang</span></h1>
             <p>产品经理<span>商业化与平台产品</span></p>
           </div>
-          <Image className={styles.portrait} src="/about/yue-portrait.webp" alt="张悦在展览空间看展" width={1364} height={2048} unoptimized preload />
+          <div className={styles.portrait} data-light="portrait">
+            <Image src="/about/yue-portrait.webp" alt="张悦在展览空间看展" width={1364} height={2048} unoptimized preload />
+          </div>
           <div className={styles.intro}>
             <p>我从建筑设计出发，在喜马拉雅和小红书做过内容运营，后来加入海外直播平台 POPPO Live，负责虚拟商品商城、会员激励和订单后台。</p>
             <p>画建筑平面图时，我习惯沿着访客的路线走一遍。做产品时也一样。比如买一份定制礼物，付完款去哪里看进度？如果想改需求，谁来接手？</p>
@@ -90,7 +92,7 @@ export default function About() {
           <div className={styles.columns}>
             {projects.map(item => (
               <a key={item.id} className={styles.project} href={`/portfolio/${item.id}`}>
-                <div className={styles.cover}>
+                <div className={styles.cover} data-light="cover">
                   {item.id === "zhishi" ?
                     <Image src="/plates/small/season-1.webp" alt="" width={920} height={559} unoptimized /> :
                     <ProjectBrand id={item.id} title={item.name} />}

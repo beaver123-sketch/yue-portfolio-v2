@@ -1,3 +1,4 @@
+import { StudioMotion } from "./studio-motion";
 import { ArrowUpRight, Search } from "lucide-react";
 import { oldStudio, type Tool, type Work } from "@/lib/studio-content";
 
@@ -51,6 +52,7 @@ export function StudioFrame({ active, children }: { active: string; children: Re
   return <>
     <a href="#main" className="skip-link">跳到正文</a>
     <StudioHeader active={active} />
+    <StudioMotion />
     <main id="main" tabIndex={-1}>{children}</main>
     <StudioFooter />
   </>;
@@ -60,9 +62,15 @@ export function StudioLink({ href, children, filled = false }: { href: string; c
   return <a href={href} className={filled ? "studio-cta" : "studio-text-link"}>{children}<Arrow /></a>;
 }
 
+function DisplayTitle({ title }: { title: string }) {
+  const words = title.split(" ");
+  if (words.length === 2) return <>{words[0]} <em>{words[1]}</em></>;
+  return title === "Tools" ? <em>{title}</em> : <>{title}</>;
+}
+
 export function SectionHeading({ title, href, action }: { title: string; href: string; action: string }) {
   return <div className="studio-section-heading">
-    <h2>{title}<span className="studio-period" aria-hidden="true">.</span></h2>
+    <h2><DisplayTitle title={title}/><span className="studio-period" aria-hidden="true">.</span></h2>
     <StudioLink href={href}>{action}</StudioLink>
   </div>;
 }
@@ -90,7 +98,7 @@ export function ToolCard({ tool }: { tool: Tool }) {
 
 export function ListingHeader({ title, label }: { title: string; label: string }) {
   return <header className="studio-listing-header">
-    <h1>{title}<span className="studio-period" aria-hidden="true">.</span></h1><p>{label}</p>
+    <h1><DisplayTitle title={title}/><span className="studio-period" aria-hidden="true">.</span></h1><p>{label}</p>
   </header>;
 }
 
