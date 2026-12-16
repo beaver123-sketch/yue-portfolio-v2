@@ -1,0 +1,37 @@
+.report { --volume: #226a60; --coin: #a4641f; font-variant-numeric: tabular-nums; }
+.head, .head div, .detail div { display:flex; align-items:center; flex-wrap:wrap; gap:8px 18px; }
+.head { justify-content:space-between; }
+.head div { font-size:14px; }
+.head span::before { content:""; display:inline-block; width:10px; height:10px; margin-right:7px; background:var(--volume); border-radius:50%; }
+.head span+span::before { background:var(--coin); border-radius:1px; }
+.plot { margin:26px 0 56px 30px; position:relative; height:clamp(154px,22vw,235px); }
+.rule { position:absolute; width:100%; border-top:1px dashed #dcd8cf; }
+.rule span { position:absolute; right:calc(100% + 6px); top:-9px; color:var(--muted); font-size:12px; }
+.plot svg, .months { position:absolute; width:100%; height:100%; inset:0; }
+.plot g { stroke:var(--volume); }
+.plot g+g { stroke:var(--coin); stroke-dasharray:5 3; }
+.months { display:flex; }
+.months button { position:relative; width:10%; background:transparent; border:0; cursor:pointer; font:inherit; font-size:14px; padding:0; color:var(--muted); }
+.months button:hover, .months button[aria-pressed=true] { background:#bb8b3514; color:var(--warm); font-weight:650; }
+.months button span { position:absolute; inset:100% 0 auto; padding:10px 0; }
+.months small { writing-mode:vertical-rl; text-orientation:upright; letter-spacing:.08em; }
+.months i { position:absolute; width:10px; height:10px; left:50%; transform:translate(-50%,-50%); border-radius:50%; background:var(--volume); }
+.months i+i { background:var(--coin); width:7px; height:7px; border-radius:0; border:1px solid white; }
+.detail { padding:16px; background:#f8f6f0; border-radius:5px; font-size:15px; }
+.detail div span:first-of-type b { color:var(--volume); }
+.detail div span+span b { color:var(--coin); }
+.report p { margin-top:8px; line-height:1.75; color:#45433e; }
+.report details { margin-top:14px; font-size:14px; }
+.report summary { color:var(--warm); cursor:pointer; }
+.report table { width:100%; margin-block:12px; border-collapse:collapse; }
+.report :is(td,th) { text-align:right; padding:8px 0; border-bottom:1px solid var(--line); }
+.report th:first-child { text-align:left; }
+@media (max-width:580px) {
+  .detail { font-size:14px; padding:12px; }
+  .detail div { gap:5px 10px; }
+  .detail div>b { width:100%; }
+  .plot { margin-left:22px; }
+  .rule span { font-size:10px; right:calc(100% + 3px); }
+  .months button { font-size:13px; }
+  .report table { font-size:13px; }
+}

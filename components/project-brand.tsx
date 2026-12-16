@@ -5,7 +5,6 @@ const identities: Record<string,[string,string,string?]>={
   "beaver":["Beaver","EMBODIED AI"],
   "party-playground":["一起玩","PARTY PLAYGROUND"],
   "weekflow":["Weekflow","WEEKLY REPORT"],
-  "preface":["preface","CAREER WORKSPACE","/plates/preface.svg"],
   "yue-studio":["Yue Studio","DESIGN PORTFOLIO","/favicon.svg"]
 };
 export function ProjectBrand({id,title}:{id:string;title:string}){
@@ -16,7 +15,7 @@ export function ProjectBrand({id,title}:{id:string;title:string}){
         <div className="brand-type">
           {icon&&<img src={icon} alt=""/>}
           {id==="weekflow"&&<i>W.</i>}
-          <b>{name}{id==="party-playground"&&<sup>✦</sup>}{(id==="preface"||id==="yue-studio")&&<em>.</em>}</b>
+          <b>{name}{id==="party-playground"&&<sup>✦</sup>}{id==="yue-studio"&&<em>.</em>}</b>
         </div>
         <span>{line}</span>
       </div>

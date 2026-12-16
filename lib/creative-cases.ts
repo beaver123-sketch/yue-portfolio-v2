@@ -4,7 +4,7 @@ export const disciplines = [
   { key:"platform",label:"产品",en:"Product", intro:"会员成长、平台工具与体验研究。" },
   { key:"independent",label:"独立项目",en:"Independent",intro:"以生活与工作中的小问题为起点，做出可以自己使用的应用。" },
   { key:"operations", label:"运营", en:"Operations", intro:"从内容选题、作者邀约到线下体验，回看一次活动如何影响创作与搜索。" },
-  { key:"visual", label:"视觉与交互", en:"Visual & Interaction", intro:"节气插画、移动端交互、光影叙事与平面排版。" },
+  { key:"visual", label:"视觉与交互", en:"Visual & Interaction", intro:"城市阅读海报与沉浸式光影叙事。" },
   { key:"architecture", label:"建筑与空间", en:"Architecture", intro:"从场地和使用者出发，对照效果图、平面与剖面，看空间如何被使用。" },
 ] as const;
 export type Discipline = (typeof disciplines)[number]["key"];
@@ -96,16 +96,7 @@ const operations:Story[]=[
     ]}
 ];
 
-const visual:Story[]=[
-  {
-    id:"moon-odyssey",name:"月升奥德赛",year:"2024",tag:"光影叙事 · AI 辅助视觉",role:"中秋光影秀与沉浸式体验 · 团队概念方案",
-    lead:"从上海的夜色走进一轮月亮。",summary:"以月亮的升起和圆满为线索，把中秋神话拆成连续场景。通过舞台明暗变化、人物动作与光影节奏，引导观众从城市街景进入月宫。",cover:cover("概念画面 · 嫦娥奔月","moon-flight"),
-    extraTags:"Midjourney Stable Diffusion ControlNet 光影秀 交互设计",
-    parts:[
-      {title:"从哪里开始讲一个熟悉的故事",text:"开场只保留星光，随后让圆月照亮城市轮廓。女孩步入中华艺术宫，画面从建筑过渡到飞天人物，观众跟随她的视线进入神话。",images:[add("storyboard","城市夜景到月宫的连续分镜或舞台示意图")]},
-      {title:"让不同篇章共享一束光",text:"在嫦娥奔月、玉兔捣药、吴刚伐桂与玄宗游月四幕中重复圆形构图和暖色背光。换场时保留月亮的位置，以捣药与伐桂的节奏区分角色。",images:[plate("moon-rabbit","第二幕 · 玉兔捣药"),plate("moon-tree","第三幕 · 吴刚伐桂")],layout:"pair"},
-      {title:"从风格测试到关键画面",text:"用 Midjourney 和 Stable Diffusion 辅助生成概念图，借助 ControlNet 约束构图，以角色风格测试检查同一人物在不同画面中的一致性。以上展示为方案阶段视觉稿。",images:[add("study","构图控制、颜色测试或角色迭代过程")]},
-    ]},
+const personalApps:Story[]=[
   {
     id:"zhishi",name:"知时 · 上海生活日历",year:"2026",tag:"界面设计 · 节气插画",role:"独立项目 · 视觉与界面设计",
     lead:"换一个季节，还能在原来的位置找到今天。",summary:"保留月历、天气和待办的位置，用江景、花卉与信封插画表现节气变化。首批九套水彩主题覆盖六个春季节气和三个秋季节气。",cover:cover("九套节气水彩插画总览","time-nine"),
@@ -122,6 +113,18 @@ const visual:Story[]=[
       {title:"翻开卡片之前只做一次选择",text:"一道题搭配四个答案。选择后再拆开盲盒，让用户先表达当下心情，暂时不用面对长长的目的地清单。页面以低饱和粉色突出盲盒和当前操作。",images:[add("pick","选中答案与开盒过程的关键状态")]},
       {title:"一张卡片也能做出行决定",text:"卡片先解释推荐理由，再呈现地点、费用、时间和三条行动建议。以南北湖为例，同一页就能判断这次行程是否适合自己，想去时再加入出逃计划。",images:[plate("escape-2","开盒结果 · 南北湖一日建议")],layout:"long"},
       {title:"留下想法，等有空再出发",text:"把历史开盒和出逃计划放在底部不同入口。刚看到的灵感可以回查，真正准备执行的计划另行收集。",images:[add("saved","盲盒口袋与出逃计划页面")]}
+    ]},
+];
+
+const visual:Story[]=[
+  {
+    id:"moon-odyssey",name:"月升奥德赛",year:"2024",tag:"光影叙事 · AI 辅助视觉",role:"中秋光影秀与沉浸式体验 · 团队概念方案",
+    lead:"从上海的夜色走进一轮月亮。",summary:"以月亮的升起和圆满为线索，把中秋神话拆成连续场景。通过舞台明暗变化、人物动作与光影节奏，引导观众从城市街景进入月宫。",cover:cover("概念画面 · 嫦娥奔月","moon-flight"),
+    extraTags:"Midjourney Stable Diffusion ControlNet 光影秀 交互设计",
+    parts:[
+      {title:"从哪里开始讲一个熟悉的故事",text:"开场只保留星光，随后让圆月照亮城市轮廓。女孩步入中华艺术宫，画面从建筑过渡到飞天人物，观众跟随她的视线进入神话。",images:[add("storyboard","城市夜景到月宫的连续分镜或舞台示意图")]},
+      {title:"让不同篇章共享一束光",text:"在嫦娥奔月、玉兔捣药、吴刚伐桂与玄宗游月四幕中重复圆形构图和暖色背光。换场时保留月亮的位置，以捣药与伐桂的节奏区分角色。",images:[plate("moon-rabbit","第二幕 · 玉兔捣药"),plate("moon-tree","第三幕 · 吴刚伐桂")],layout:"pair"},
+      {title:"从风格测试到关键画面",text:"用 Midjourney 和 Stable Diffusion 辅助生成概念图，借助 ControlNet 约束构图，以角色风格测试检查同一人物在不同画面中的一致性。以上展示为方案阶段视觉稿。",images:[add("study","构图控制、颜色测试或角色迭代过程")]},
     ]},
   {
     id:"city-posters",name:"城市与公共生活",year:"2020 / 2026",footnote:"原作来自城市设计读书笔记。2026 年补充高清整理稿和 AI 辅助的海报延展，图中数值用于版式研究。",tag:"系列海报 · 信息设计",role:"个人平面作品 · 城市阅读研究",extraTags:"哥本哈根 海报设计 城市 DESIGN",
@@ -193,7 +196,7 @@ export function bookNumber(id:string) {
 }
 export const creativeCases: CreativeCase[]=[
   ...platform.map(x=>({...x,field:"platform" as const})),
-  ...independent.map(x=>({...x,field:"independent" as const})),
+  ...[...independent,...personalApps].map(x=>({...x,field:"independent" as const})),
   ...operations.map(x=>({...x,field:"operations" as const})),
   ...visual.map(x=>({...x,field:"visual" as const})),
   ...[...bookOrder,"market-research"].map(id=>architecture.find(x=>x.id===id)!).map(x=>({...x,field:"architecture" as const}))

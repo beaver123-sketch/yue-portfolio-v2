@@ -1,18 +1,18 @@
 import { ProjectBrand } from "@/components/project-brand";
-import { Globe, ArrowDown, ArrowUp, ArrowUpRight, AppWindow, ArrowRight, FileCheck2, ScanLine, ClipboardCheck } from "lucide-react";
+import { Globe, ArrowDown, ArrowUp, ArrowUpRight, AppWindow } from "lucide-react";
 import { bookNumber, creativeById } from "@/lib/creative-cases";
 import { entry, important, opening, fieldHrefByName, catalogue, type Entry } from "@/lib/work-index";
 import { hasDemo } from "@/lib/prototypes";
 import { IndexCover } from "@/components/portfolio-images";
 import { TileArt } from "@/components/creative-portfolio";
-import { CollectionArt } from "@/components/portfolio-art";
+import { Showcase, hasShowcase } from "./showcase";
 
 const link=(id:string)=>"/portfolio/"+id;
 type Field=ReturnType<typeof catalogue>["matched"][number];
 const captions:Record<string,string>={
-  "commerce-insights":"全年经营保持平稳，11 月首周售出 2.15 万件。",
+  "commerce-insights":"2–11 月经营复盘 · 拆解销量和金币消费的变化",
   "just-go":"32.05 万篇活动笔记 · 累计曝光 60.1 亿",
-  "awoo-here":"记录多只猫的日常与健康变化，为每只猫布置一间像素小窝。",
+  "awoo-here":"在像素小窝里，记录每只猫的日常和健康变化。",
   "city-posters":"从哥本哈根的街道到一组阅读海报",
   "visitor-center":"临水旧建筑的改造与参观动线",
   "ai-gift-series":"从点亮三款到五款，用户在哪里停下？",
@@ -20,25 +20,16 @@ const captions:Record<string,string>={
   "beaver":"对比 24 款机器人与 9 个模型及平台，研究家庭场景中的产品机会。",
   "party-playground":"从人数推荐到多人房间，帮朋友快速开始一局游戏。",
   "weekflow":"用一份任务清单同步日历、进度和每周复盘。",
-  "preface":"按岗位整理项目经历、面试准备和投递进度。",
+  "zhishi":"用节气插画记录上海的一年，安排每一天的日程。",
+  "little-escape":"答一道趣味题，为周末抽一份出行计划。",
   "yue-studio":"把产品、运营、设计和建筑作品收进同一个站点。",
   "moon-odyssey":"用舞台光影讲述四幕中秋神话",
 };
 function Cover({item}:{item:Entry}){
+  if(hasShowcase(item.id))return <Showcase id={item.id} title={item.title}/>;
   if(item.category==="独立项目")return <ProjectBrand id={item.id} title={item.title}/>;
   if(item.story && item.id!=="honor-upgrade")return <TileArt item={item.story}/>;
-  let art;
-  switch(item.id){
-    case "commerce-insights":art=<div className="wi-ledger">
-      <div><span>11 月首周</span><span>较前一周</span></div>
-      <div><span>商品销量</span><i><em/></i><strong>+30.0%</strong></div>
-      <div><span>金币消费</span><i><em/></i><strong>+15.34%</strong></div>
-    </div>;break;
-    case "honor-orders":art=<div className="wi-steps"><span><FileCheck2/>订单录入</span><ArrowRight/><span><ScanLine/>跟进处理</span><ArrowRight/><span><ClipboardCheck/>交付留痕</span></div>;break;
-    case "ai-gift-series":art=<CollectionArt group="gifts"/>;break;
-    default:art=null;
-  }
-  return <div className={"ys-art wi-illustration art-"+item.id} aria-hidden="true"><IndexCover id={item.id} name={item.title}>{art}</IndexCover></div>
+  return <div className="ys-art" aria-hidden="true"><IndexCover id={item.id} name={item.title}>{null}</IndexCover></div>
 }
 function DemoMark({id}:{id:string}){
   if(id==="beaver")return <span className="wi-demo"><Globe size={14}/>网站</span>;
@@ -105,7 +96,7 @@ function OverviewField({field,query}:{field:Field;query:boolean}){
       <h2>{field.name}<span>{field.count}</span></h2>
       <a href={fieldHrefByName(field.name)}>进入{field.name}<ArrowUpRight size={16}/></a>
     </div>
-    {field.modules.map(m=><div className="wi-group" key={m.label}>
+    {field.modules.map(m=><div id={"group-"+m.ids[0]} className="wi-group" key={m.label}>
       <Heading title={m.label} ids={m.ids}/>
       <div className="wi-lines">{m.ids.map(id=><Row id={id} detail={query} key={id}/>)}</div>
     </div>)}
@@ -123,7 +114,7 @@ function Subject({field}:{field:Field}){
       const rest=m.ids.filter(id=>!field.focus.includes(id));
       if(!rest.length)return null;
       if(field.id==="independent")return <section className="wi-submodule" key={m.label}>
-        <div className="wi-subhead"><h2>{m.label}</h2></div>
+        <div className="wi-subhead"><h2>{m.ids.includes("zhishi")?"生活应用":m.label}</h2></div>
         <div className={"wi-support side-projects count-"+rest.length}>
           {rest.map(id=><Card key={id} id={id}/>)}
         </div>
@@ -143,8 +134,6 @@ function Subject({field}:{field:Field}){
         </div>}
       </section>;
     })}
-    {field.id==="independent"&&<section className="wi-submodule"><div className="wi-subhead"><h2>相关作品 · 界面与交互</h2><a href={fieldHrefByName("视觉与交互")}>视觉与交互<ArrowUpRight size={15}/></a></div>
-      <div className="wi-support count-2"><Card id="zhishi"/><Card id="little-escape"/></div></section>}
   </div>
 }
 export function WorkIndex({matched,total,category,query}:ReturnType<typeof catalogue>&{category:string;query:string}){

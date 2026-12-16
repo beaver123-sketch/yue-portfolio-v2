@@ -35,6 +35,5 @@ export const prototypes:Record<string,Demo[]>={
   "little-escape":[demo("escape","生活盲盒 · 第二版","选出答案、拆开盲盒，再把想去的地方放进愿望口袋。",390)],
   "party-playground":[demo("party-playground","一起玩 · v0.4","切换首页、创建聚会和聚会房间，体验组局流程。",390)],
   "weekflow":[demo("weekflow","周报工作台","通过演示任务查看本周进度、日历与周报。",1170)],
-  "preface":[demo("preface","序页 · 空白工作台","用示例文字体验岗位管理。个人档案未载入，请勿填写私人信息。",1180)],
 };
 export const hasDemo=(id:string)=>!!prototypes[id]?.length;

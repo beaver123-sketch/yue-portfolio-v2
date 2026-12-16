@@ -11,6 +11,9 @@ let count=0, blanks=[], art=[], keys=[], plain=[], demos=0;
 const all=catalogue('全部','');
 const ids=all.matched.flatMap(m=>m.modules.flatMap(p=>p.ids))
 assert.equal(new Set(ids).size,ids.length);assert.equal(ids.length,workCount);assert.deepEqual(ids.slice().sort(),folders.map(x=>x.id).sort())
+for (const id of ["zhishi","little-escape"]) assert.equal(entry(id).category,"独立项目");
+assert(!ids.includes("preface") && !prototypes.preface);
+for (const file of ["public/demos/preface.json","public/plates/preface.svg"]) assert(!fs.existsSync(file));
 for (const f of fields){
  const list=catalogue(f.name,'').matched[0];const ids=list.modules.flatMap(m=>m.ids)
  for (const id of ids) assert.equal(entry(id).category,f.name)

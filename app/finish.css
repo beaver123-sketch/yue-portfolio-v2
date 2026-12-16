@@ -94,7 +94,7 @@
 .studio-tool-footer { color: var(--warm); }
 .studio-tools-section { background: #f4f1ea; }
 .studio-detail-section h2 { color: var(--warm); }
-.studio-home-about h2 { letter-spacing: -.04em; }
+.studio-home-about .studio-section-heading { width: 100%; margin-bottom: 0; }
 
 /* Preserve the palette inside the original exhibits, plates and product mockups. */
 #main :is(.yc-index, .yc-case, .yc-collection, .wi-subject) {
@@ -155,7 +155,7 @@
   .studio-tool-grid { grid-template-columns: 1fr; }
   .studio-hero p span { padding-inline: 5px; }
   .studio-tools-section .studio-tool-card { min-height: 180px; }
-  .studio-home-about h2 { font-size: 22px; line-height: 1.45; text-wrap: balance; }
+
   .studio-mobile-nav { background: var(--page); box-shadow: 0 14px 20px #44310e0a; }
 }
 @media (max-width: 365px) {

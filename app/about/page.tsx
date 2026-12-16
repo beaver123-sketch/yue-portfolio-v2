@@ -1,37 +1,62 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Arrow, StudioFrame, StudioLink } from "@/components/studio";
-import { ProjectBrand } from "@/components/project-brand";
+import { CalendarDays, Bot } from "lucide-react";
+import { fieldHrefByName } from "@/lib/work-index";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
   title: "关于我",
-  description: "张悦，商业化与平台产品经理。曾在小红书、喜马拉雅做内容运营，在 POPPO Live 负责虚拟商品商城、会员激励与订单履约。",
+  description: "张悦，商业化与平台产品经理。曾负责海外直播 App 的虚拟商品交易、会员成长、礼物互动和订单履约，也在小红书与喜马拉雅参与过内容运营和渠道增长。",
 };
 
-const decisions = [
+const strengths = [
   {
-    id: "commerce-insights", name: "商城经营", question: "给新品腾位置，先下架哪些？",
-    text: "我把 495 款商品按品类分别排序，给最近 15 天的表现更高权重。首轮筛出的 115 款下架候选，合计只占近 90 天折算金额的 1.5%。",
-    link: "查看选品与下架策略",
+    name: "经营分析", title: "读懂增长来自哪里",
+    text: "我会把销量和实际支付金额放在一起看，再按品类、价格和支付方式拆开。弄清用户买得更多，还是花得更多，才能决定下一轮该调整选品、定价还是展示位置。",
   },
   {
-    id: "honor-orders", name: "平台产品", question: "换人接手，怎么查清订单进度？",
-    text: "我按来源拆分了三类订单，再按权益类型展示交付材料。经办人可以更正状态，接手的人也能从日志里查到谁在什么时候改了什么。",
-    link: "体验订单管理原型",
+    name: "交互设计", title: "让用户看懂每次选择",
+    text: "我会在原型里走完一次操作，检查用户做决定之前能看到什么，确认之后会发生什么。如果中途退出、支付失败或奖励过期，也要让用户知道下一步能做什么。",
   },
   {
-    id: "honor-upgrade", name: "会员增长", question: "哪些用户需要升级提醒？",
-    text: "7 至 9 月，VIP1–3 占荣誉用户净减少人数的 94.4%。我为 VIP0 用户列出首次升级的目标，为 VIP1–5 用户标明还差多少、下月能保留什么。",
-    link: "查看分层激励方案",
+    name: "平台设计", title: "把多方协作写进规则",
+    text: "同一笔业务，用户关心结果，运营要能处理，客服需要查证。我会把不同角色放进一张流程图，逐步核对谁能操作、状态如何变化、出错后谁能修正。",
   },
 ];
 
 const experiences = [
-  { id: "black-friday", name: "POPPO Live", role: "产品经理", text: "我把黑五促销和充值榜分成两页，买靓号的人能直接看库存，冲榜的人能看到离上榜还差多少。", link: "黑五促销与充值榜" },
-  { id: "just-go", name: "小红书", role: "内容运营实习生", text: "参与「先出发再说」邮轮活动，从策划创作话题、招募作者到现场执行，最后结合笔记、作者和搜索数据复盘。", link: "先出发再说" },
-  { id: "channel-content", name: "喜马拉雅", role: "内容运营实习生", text: "同一段音频，放在阅读平台和音乐平台，打动听众的理由会变。我跟着渠道数据调整封面、标题和推荐语。", link: "多平台内容分发" },
-  { id: "visitor-center", name: "建筑与空间设计", role: "设计训练", text: "在游客中心改造方案里，我把前后两个展厅连成一条环路，让访客穿过展厅后，转个弯就能再看到湖面。", link: "向野而生" },
+  {
+    name: "海外直播 App", role: "产品经理", category: "产品",
+    areas: [
+      ["虚拟商品商城", "负责商品分级、套装定价、动态派对背景和定制座驾续费。结合月度销售表现规划上新与下架，设计消费榜单和节日促销活动。"],
+      ["荣誉成长与会员", "分析不同等级用户的充值和留存，设计首次升级、月内冲级与次月保级路径，明确充值差额、权益生效时间和会员身份展示规则。"],
+      ["订单履约", "将用户申请、海外员工录入和区域录入纳入同一套后台，覆盖账号解封、广告投放、定制礼物和定制座驾，支持任务录入、进度通知与操作追溯。"],
+      ["直播礼物", "参与 AI 套系礼物、礼物图鉴、周卡和 PK 互动设计。对比不同档位的点亮人数、图鉴完成情况和连续领奖率，评估参与门槛。"],
+      ["运营后台", "拆分商品与素材的管理规则，设计资源关联和上架校验，推进广告上下线、多语言配置及订单查询等功能迭代。"],
+    ],
+  },
+  {
+    name: "小红书", role: "城市生活组 · 内容运营实习生", category: "运营",
+    areas: [
+      ["文旅活动", "参与「先出发再说」邮轮活动和「红薯旅行体验官」，对接目的地资源，策划创作话题、邀约作者并跟进现场执行。"],
+      ["节点运营", "围绕「国庆划得来逛吃」整理假期热点，参与路线策划和活动页配置，负责话题运营，结合笔记阅读和地点搜索复盘活动表现。"],
+    ],
+  },
+  {
+    name: "喜马拉雅", role: "用户增长组 · 内容运营实习生", category: "运营",
+    areas: [
+      ["内容分发", "对接京东读书、华为阅读和 OPPO 音乐等合作渠道，协调推荐资源，根据阅读和听歌场景调整音频封面、标题与推荐语。"],
+      ["渠道增长", "分渠道整理应用商店搜索广告、换量与预装数据，跟进素材投放，对比用户转化和后续留存。"],
+    ],
+  },
+  {
+    name: "建筑与空间设计", role: "建筑学 · 设计与研究", category: "建筑与空间",
+    areas: [
+      ["空间设计", "在既有建筑改造、装配式住宅和花园设计中，通过平面、剖面和模型推敲空间布局、采光与动线。"],
+      ["公共空间研究", "以创意市集为研究对象，观察人们在街区里如何行走、停留和交流，研究数字媒介对公共空间使用的影响。"],
+    ],
+  },
 ];
 
 const projects = [
@@ -53,8 +78,8 @@ export default function About() {
             <Image src="/about/yue-portrait.webp" alt="张悦在展览空间看展" width={1364} height={2048} unoptimized preload />
           </div>
           <div className={styles.intro}>
-            <p>我从建筑设计出发，在喜马拉雅和小红书做过内容运营，后来加入海外直播平台 POPPO Live，负责虚拟商品商城、会员激励和订单后台。</p>
-            <p>画建筑平面图时，我习惯沿着访客的路线走一遍。做产品时也一样。比如买一份定制礼物，付完款去哪里看进度？如果想改需求，谁来接手？</p>
+            <p>我曾在海外直播 App 担任产品经理，负责虚拟商品商城、会员成长和礼物互动。我既设计用户购买装扮、充值升级和赠送礼物的流程，也为运营团队搭建商品管理和订单履约后台。</p>
+            <p>我学的是建筑设计，后来在喜马拉雅和小红书做内容运营。做活动时，我会追踪用户从看到一篇笔记到主动搜索目的地的过程。转做产品后，我把这种观察延伸到交易流程，用数据定位问题，做原型验证方案，再跟进开发、验收和上线复盘。</p>
             <div className={styles.actions}>
               <StudioLink href="/portfolio" filled>浏览作品集</StudioLink>
               <a href="#experience">了解我的经历 <span aria-hidden="true">↓</span></a>
@@ -65,13 +90,12 @@ export default function About() {
         <section className={styles.section} aria-labelledby="practice">
           <h2 id="practice"><span>01</span>我怎么做产品</h2>
           <div className={styles.columns}>
-            {decisions.map(item => (
-              <a key={item.id} className={styles.case} href={`/portfolio/${item.id}`}>
+            {strengths.map(item => (
+              <div key={item.name} className={styles.case}>
                 <span className={styles.label}>{item.name}</span>
-                <h3>{item.question}</h3>
+                <h3>{item.title}</h3>
                 <p>{item.text}</p>
-                <span className={styles.link}>{item.link} <Arrow /></span>
-              </a>
+              </div>
             ))}
           </div>
         </section>
@@ -79,10 +103,12 @@ export default function About() {
         <section id="experience" className={styles.section} aria-labelledby="path">
           <h2 id="path"><span>02</span>我的经历</h2>
           {experiences.map(item => (
-            <a key={item.id} className={styles.row} href={`/portfolio/${item.id}`}>
+            <a key={item.name} className={styles.row} href={fieldHrefByName(item.category)}>
               <div><h3>{item.name}</h3><span className={styles.label}>{item.role}</span></div>
-              <p>{item.text}</p>
-              <span className={styles.link}>{item.link} <Arrow /></span>
+              <div className={styles.areas}>
+                {item.areas.map(([area, text]) => <p key={area}><strong>{area}</strong>{text}</p>)}
+              </div>
+              <span className={styles.link}>查看{item.category}作品 <Arrow /></span>
             </a>
           ))}
         </section>
@@ -92,10 +118,10 @@ export default function About() {
           <div className={styles.columns}>
             {projects.map(item => (
               <a key={item.id} className={styles.project} href={`/portfolio/${item.id}`}>
-                <div className={styles.cover} data-light="cover">
-                  {item.id === "zhishi" ?
-                    <Image src="/plates/small/season-1.webp" alt="" width={920} height={559} unoptimized /> :
-                    <ProjectBrand id={item.id} title={item.name} />}
+                <div className={styles.cover} data-light="cover" aria-hidden="true">
+                  {item.id === "awoo-here" ? <Image src="/plates/awoo-mark.svg" alt="" width={48} height={48} unoptimized />
+                    : item.id === "zhishi" ? <CalendarDays /> : <Bot />}
+                  <b>{item.name.split(" · ")[0]}</b>
                 </div>
                 <h3>{item.name} <Arrow /></h3>
                 <p>{item.text}</p>

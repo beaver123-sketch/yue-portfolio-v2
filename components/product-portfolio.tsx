@@ -1,3 +1,4 @@
+import { Showcase } from "./showcase";
 import { PrototypeView } from "@/components/prototype-view";
 import { prototypes } from "@/lib/prototypes";
 import { Search, ShoppingBag, Gift, ChartNoAxesCombined, PanelsTopLeft, LayoutGrid, Layers, Sparkles, AppWindow, Shapes, CalendarDays, Users, Tickets, MessageSquare, CarFront, PackagePlus, Timer, BookOpen, Gamepad2, Bell, Shuffle, Image as Picture, PartyPopper, Gem, Percent, type LucideIcon } from "lucide-react";
@@ -67,17 +68,7 @@ function CaseLead({ item }: {item:ProductCase}) {
       <span className="yc-overline">{item.area}</span><h3>{item.name}</h3><p>{item.summary}</p>
       <span className="yc-more">阅读完整案例</span>
     </div>
-    {item.group==="mall" ? <div className="yc-mini-chart">
-      <b>11 月首周 · 商城表现</b>
-      <div><span>商品销量</span><i style={{width:"100%"}}/><strong>+30.0%</strong></div>
-      <div><span>金币消费</span><i style={{width:"51.13%"}}/><strong>+15.34%</strong></div>
-      <small>11 月 1–7 日与 10 月 25–31 日对比</small>
-    </div> : <div className="yc-mini-chart">
-      <b>海岛奇遇 · 点亮人数</b>
-      <div><span>点亮 3 款</span><i style={{width:"74%"}}/><strong>563 人</strong></div>
-      <div><span>点亮 5 款</span><i style={{width:"2.5%"}}/><strong>19 人</strong></div>
-      <small>不同点亮档位的人数对比</small>
-    </div>}
+    <Showcase id={item.id} title={item.name}/>
   </a>;
 }
 

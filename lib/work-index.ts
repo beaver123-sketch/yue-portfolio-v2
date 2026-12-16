@@ -24,12 +24,11 @@ export const fields:Field[]=[
     block("品牌合作提案",["spring-festival-ip","march-voucher"]),
   ]},
   {id:"independent",name:"独立项目",focus:["awoo-here","beaver"],modules:[
-    block("生活应用与研究",["awoo-here","beaver"]),
-    block("更多独立项目",["party-playground","weekflow","preface","yue-studio"]),
+    block("生活应用与研究",["awoo-here","beaver","zhishi","little-escape","party-playground"]),
+    block("效率工具与个人网站",["weekflow","yue-studio"]),
   ]},
   {id:"visual",name:"视觉与交互",focus:["city-posters","moon-odyssey"],modules:[
     block("信息设计与光影叙事",["city-posters","moon-odyssey"]),
-    block("界面与交互",["zhishi","little-escape"]),
   ]},
   {id:"architecture",name:"建筑与空间",focus:bookOrder.slice(0,4),modules:[
     block("建筑设计",bookOrder.slice(0,4)),

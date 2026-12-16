@@ -1,0 +1,28 @@
+.directory { padding:0; margin:0; list-style: none; border-bottom: 1px solid var(--line); }
+.directory li { display: grid; grid-template-columns: 24% 1fr; border-top: 1px solid var(--line); }
+.directory h3 { line-height: 1.55; font-size: clamp(18px,1.5vw,23px); font-weight: 570; }
+.directory h3 a { display: inline-flex; align-items: baseline; gap: 12px; padding-block: 24px; }
+.directory small { font-size: 13px; color: var(--warm); font-weight: 450; white-space: nowrap; }
+.directory div a {
+  display: grid; grid-template-columns: minmax(160px,33%) 1fr auto; align-items: center;
+  gap: 18px; padding: 25px 4px 25px 0; line-height: 1.8;
+}
+.directory div a + a { border-top: 1px solid #8a7a5926; }
+.directory strong { font-weight: 520; font-size: clamp(16px,1.2vw,19px); }
+.directory span { color: var(--muted); font-size: 15px; }
+.directory a:is(:hover,:focus-visible) { color: var(--warm); }
+@media (prefers-reduced-motion:no-preference) {
+  .directory svg, .directory a { transition: transform .25s, color .25s; }
+  .directory a:hover svg { transform: translate(2px,-2px); }
+}
+@media(max-width: 960px) {
+  .directory li { grid-template-columns: 30% 1fr; }
+  .directory div a { grid-template-columns: 1fr auto; gap: 3px 10px; padding-block: 20px; }
+  .directory div span { grid-row: 2; font-size: 14px; }
+  .directory div svg { grid-area: 1 / 2; }
+}
+@media(max-width: 650px) {
+  .directory li { display: block; }
+  .directory h3 a { display: flex; justify-content: space-between; padding: 20px 0 0; color: var(--warm); }
+  .directory div a { padding: 13px 0 18px; }
+}

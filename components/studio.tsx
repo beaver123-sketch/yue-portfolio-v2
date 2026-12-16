@@ -47,7 +47,7 @@ function StudioFooter() {
     <Wordmark />
     <nav aria-label="页尾导航">
       {pages.slice(1).map(({ label, path }) => <a key={path} href={path}>{label}</a>)}
-      <a href={oldStudio} target="_blank" rel="noreferrer">旧版 Yue Studio <Arrow /></a>
+      <a href={oldStudio} target="_blank" rel="noreferrer">旧版作品集 <Arrow /></a>
     </nav>
     <span>© {new Date().getFullYear()} Yue Studio</span>
   </footer>;
