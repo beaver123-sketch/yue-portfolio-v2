@@ -27,7 +27,7 @@ export const prototypes:Record<string,Demo[]>={
   ],
   "official-pk":[demo("official-pk","官方 PK 后台","选择新增活动，查看分组、时间与通知设置。测试消息仅在本页模拟。",1350)],
   "room-ads":[demo("ads","直播间广告位","切换投放条件，查看广告位的配置与展示周期。",1360)],
-  "awoo-here":[demo("awoo","猫在呢 · v0.6","切换日常记录、健康档案和小窝，试一试手机端操作。",390)],
+  "awoo-here":[demo("awoo","AWOO · 猫在呢 · v0.6","切换日常记录、健康档案和小窝，试一试手机端操作。",390)],
   "zhishi":[
     demo("calendar","上海生活日历","浏览月历和节假日。实时天气及活动更新请在原站查看。"),
     demo("letter","时光回信","选择一个日期，体验写一封给未来的信。"),

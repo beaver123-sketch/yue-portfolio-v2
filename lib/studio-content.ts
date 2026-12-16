@@ -64,11 +64,11 @@ export const works: Work[] = [
   },
   {
     id: "awoo-here",
-    title: "猫在呢",
+    title: "AWOO · 猫在呢",
     category: "独立项目",
     area: "个人应用",
     year: "2026",
-    summary: "把猫咪日常、健康档案和一个像素小窝放在一起。",
+    summary: "猫在呢（Awoo Here）是一款猫咪日常记录应用，把健康档案和生活记录收进每只猫的像素小窝。",
     context: "面向养猫人的手机端记录工具，支持为多只猫分别建立资料、记录日常和维护健康档案。",
     decisions: [
       { title: "每只猫都有自己的档案", text: "头像支持相册上传和裁剪，日常和健康记录随当前猫咪切换。" },
@@ -94,5 +94,5 @@ export const toolsCatalog: Tool[] = [
   { id: "commerce-insights", title: "商城经营数据分析后台", area: "数据分析", description: "查看经营总览、新品分析与设计方向。", work: works[1] },
   { id: "black-friday", title: "黑五促销活动原型", area: "交互原型", description: "体验促销、充值榜与奖励领取的页面流程。", work: works[0] },
   { id: "honor-orders", title: "荣誉订单管理原型", area: "交互原型", description: "查看荣誉订单的后台列表与处理流程。", work: works[2] },
-  { id: "awoo-here", title: "猫在呢", area: "个人应用", description: "记录猫咪日常与健康档案，布置一个像素小窝。", work: works[3] },
+  { id: "awoo-here", title: "AWOO · 猫在呢", area: "个人应用", description: "记录猫咪日常与健康档案，布置一个像素小窝。", work: works[3] },
 ];

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Arrow, StudioFrame, StudioLink } from "@/components/studio";
-import { CalendarDays, Bot } from "lucide-react";
+import { ProjectBrand } from "@/components/project-brand";
 import { fieldHrefByName } from "@/lib/work-index";
 import styles from "./about.module.css";
 
@@ -60,7 +60,7 @@ const experiences = [
 ];
 
 const projects = [
-  { id: "awoo-here", name: "猫在呢", text: "给每只猫一间像素小窝，记下体重、疫苗和一起生活的日常。" },
+  { id: "awoo-here", name: "AWOO · 猫在呢", text: "给每只猫一间像素小窝，记下体重、疫苗和一起生活的日常。" },
   { id: "zhishi", name: "知时日历", text: "把上海的江景和花期画进日历，用九套水彩插画记录节气的变化。" },
   { id: "beaver", name: "Beaver · 具身智能研究", text: "从饭后收拾餐桌开始，拆解家务步骤，对比 24 款机器人能做到哪一步。" },
 ];
@@ -118,10 +118,8 @@ export default function About() {
           <div className={styles.columns}>
             {projects.map(item => (
               <a key={item.id} className={styles.project} href={`/portfolio/${item.id}`}>
-                <div className={styles.cover} data-light="cover" aria-hidden="true">
-                  {item.id === "awoo-here" ? <Image src="/plates/awoo-mark.svg" alt="" width={48} height={48} unoptimized />
-                    : item.id === "zhishi" ? <CalendarDays /> : <Bot />}
-                  <b>{item.name.split(" · ")[0]}</b>
+                <div className={styles.cover}>
+                  <ProjectBrand id={item.id} title={item.name} />
                 </div>
                 <h3>{item.name} <Arrow /></h3>
                 <p>{item.text}</p>

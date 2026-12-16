@@ -1,3 +1,4 @@
+import { ProjectBrand } from "./project-brand";
 import { BeaverPreview } from "@/components/beaver-preview";
 import { PrototypeView } from "@/components/prototype-view";
 import { prototypes } from "@/lib/prototypes";
@@ -13,12 +14,12 @@ const badge:Record<string,typeof Ticket>={
 };
 
 export function TileArt({item}:{item:CreativeCase}){
+  if(item.field==="independent")return <ProjectBrand id={item.id} title={item.name}/>;
   const art=item.cover.art;
   let body;
   switch(item.id){
     case "just-go": body=<>{media("go-redeem")}{media("go-kv")}</>;break;
     case "city-posters": body=<>{["city-1","city-2","city-5"].map(id=>media(id))}</>;break;
-    case "little-escape": body=<>{media("escape-1")}{media("escape-2")}</>;break;
     case "market-research":body=<div className="ys-research-figure"><span><Telescope/>空间</span><span><Network/>事件</span><span><BookOpenText/>媒介</span></div>;break;
     default:body=art?media(art,item.cover.label):null;
   }

@@ -27,7 +27,7 @@ function revealCards(root: HTMLElement) {
     }
   });
   const cards = root.querySelectorAll(
-    ".studio-works-section li, .studio-tool-card, .wi-card, .wi-board, .wi-highlight, [data-light='cover']"
+    ".studio-works-section li, .studio-tool-card, .wi-card, .wi-board, .wi-highlight, .project-brand:not(.wi-card *)"
   );
   for (const card of cards) if (card.getBoundingClientRect().top >= innerHeight) observer.observe(card);
   function stop() {

@@ -26,8 +26,8 @@ const captions:Record<string,string>={
   "moon-odyssey":"用舞台光影讲述四幕中秋神话",
 };
 function Cover({item}:{item:Entry}){
-  if(hasShowcase(item.id))return <Showcase id={item.id} title={item.title}/>;
   if(item.category==="独立项目")return <ProjectBrand id={item.id} title={item.title}/>;
+  if(hasShowcase(item.id))return <Showcase id={item.id} title={item.title}/>;
   if(item.story && item.id!=="honor-upgrade")return <TileArt item={item.story}/>;
   return <div className="ys-art" aria-hidden="true"><IndexCover id={item.id} name={item.title}>{null}</IndexCover></div>
 }

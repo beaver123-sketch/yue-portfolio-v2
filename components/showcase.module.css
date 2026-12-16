@@ -17,21 +17,12 @@
 .frame .tabs img { position:absolute; width:291%; left:-34%; top:-205%; }
 .island .beach { height:100%; object-fit:cover; object-position:50% 63%; }
 .reef { position:absolute; width:min(46cqw,82cqh); right:7%; top:9%; filter:drop-shadow(.5cqw 1.5cqw 1.3cqw #18657a52); rotate:10deg; }
-.awoo { background:#ecd2b5; }
-.frame .awoo img { height:100%; object-fit:cover; object-position:50% 42%; }
 .frame .triptych { display:grid; grid-template-columns:30fr 45fr 30fr; gap:1.25cqw; inset:-14% -6%; rotate:-6deg; background:#faf8f3; }
 .triptych div { overflow:hidden; }
 .frame .triptych img { width:100%; height:100%; object-fit:cover; object-position:center 26%; }
 .frame .triptych div:nth-child(2) img { object-position:center 38%; }
 .frame .lake img { position:absolute; width:max(169cqw,365cqh); left:calc(50% - max(50cqw,108cqh)); top:0; }
-.calendar { background:linear-gradient(115deg,#d8dfd1,#f7f4db); }
-.calendar .window { top:11%; width:67%; left:8%; rotate:-5deg; }
-.calendar .phone { width:24%; top:8%; right:9%; rotate:7deg; border-radius:3cqw; }
-.escape { background:linear-gradient(132deg,#f8e8dd,#e2b7ad); }
-.escape .phone { top:9%; left:15%; rotate:-7deg; }
-.escape .phone+.phone { left:auto; top:15%; right:15%; rotate:7deg; }
 @container (max-width: 210px) {
   .frame .triptych { grid-template-columns:22fr 56fr 22fr; }
-  .frame .awoo img { object-position:50% 35%; }
 }
 @media(prefers-reduced-motion:reduce) { .frame div img { transition:none; } }

@@ -101,16 +101,7 @@
 .areas { display: grid; gap: 14px; max-width: 44em; }
 .areas strong { color: var(--ink, #272623); font-weight: 560; margin-right: .9em; }
 .cover { aspect-ratio: 1.85; overflow: hidden; border-radius: 6px; }
-.cover {
-  container-type: inline-size;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #f7f5ef, #eeeae0);
-  color: #26352e;
-}
-.cover b { font-size: 9.6cqw; letter-spacing: -.035em; font-weight: 600; }
-.cover :is(img, svg) { width: 13cqw; height: 13cqw; stroke-width: 1.7; margin-right: 2.6cqw; }
+.cover > div { width:100%; height:100%; }
 .project h3 { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 6px; }
 .end { justify-content: center; padding-bottom: var(--space); }
 .page a:is(:hover, :focus-visible) :is(.link, h3), .actions a:last-child:hover { color: var(--warm); }
@@ -142,9 +133,6 @@
   .actions a:first-child, .end a:first-child { gap: 14px; min-height: 46px; padding-inline: 16px; }
   .row { grid-template-columns: 1fr auto; gap: 11px; padding-block: 22px; }
   .areas { grid-column: 1 / -1; gap: 12px; }
-  .cover { flex-direction: column; gap: 5px; }
-  .cover b { font-size: 13cqw; }
-  .cover :is(img, svg) { width: 29cqw; height: 29cqw; margin: 0; }
   .row .link { grid-area: 1 / 2; }
   .link { font-size: 13px; gap: 4px; }
   .columns { grid-template-columns: 1fr; gap: 26px; }
