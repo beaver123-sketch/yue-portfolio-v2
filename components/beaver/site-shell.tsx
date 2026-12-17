@@ -1,5 +1,5 @@
 "use client";
-import { PrivacyLink } from "../visit-marker";
+import { VisitLinks } from "../visit-marker";
 
 import { useEffect } from "react";
 import Link from "next/link";
@@ -43,7 +43,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <span>Beaver © 2026</span>
         <span>以人为本的具身智能机器人产品研究与设计</span>
         <span>Research in progress · V0.2</span>
-        <PrivacyLink />
+        <VisitLinks />
       </footer>
     </div>
   );

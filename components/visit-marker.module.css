@@ -1,7 +1,15 @@
+.links { display:inline-flex; align-items:center; gap:16px; white-space:nowrap; color:#62665e; }
+.links .manage {
+  display:inline-flex; align-items:center; gap:5px; color:var(--warm);
+  font-size:12px; text-decoration:none; padding-block:10px; margin-block:-10px;
+}
+.links .manage:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:3px; }
 .link { border:0; padding:0; background:transparent; color:inherit; font:inherit; font-size:12px; }
 .link:hover { text-decoration:underline; text-underline-offset:3px; }
 .notice {
-  position:fixed; z-index:65; inset:auto auto max(18px, env(safe-area-inset-bottom)) 20px;
+  /* Reserve the notice's own height at the end so the footer remains usable. */
+  position:sticky; z-index:65; bottom:max(18px, env(safe-area-inset-bottom));
+  margin:0 0 max(18px, env(safe-area-inset-bottom)) 20px;
   width:min(365px,calc(100vw - 40px)); padding:16px 18px;
   border:1px solid #dcd5c9; border-radius:12px; background:var(--page);
   color:#534f46; box-shadow:0 8px 34px #36220814;
@@ -11,6 +19,6 @@
 .notice button { color:var(--warm); background:transparent; border:1px solid #dcd5c9; border-radius:24px; font-size:13px; min-height:36px; padding:5px 12px; }
 .notice button:hover { background:#f3ede1; border-color:var(--brass); }
 @media(max-width:460px){
-  .notice { left:10px; bottom:max(10px,env(safe-area-inset-bottom)); width:calc(100vw - 20px); padding:13px; }
+  .notice { margin-left:10px; bottom:max(10px,env(safe-area-inset-bottom)); width:calc(100vw - 20px); padding:13px; }
   .notice button { flex:1; padding-inline:5px; }
 }

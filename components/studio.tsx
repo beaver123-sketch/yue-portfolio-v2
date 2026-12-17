@@ -1,4 +1,4 @@
-import { PrivacyLink } from "./visit-marker";
+import { VisitLinks } from "./visit-marker";
 import { StudioMotion } from "./studio-motion";
 import { ArrowUp, ArrowUpRight, Search } from "lucide-react";
 import { oldStudio, type Tool, type Work } from "@/lib/studio-content";
@@ -49,7 +49,7 @@ function StudioFooter() {
     <nav aria-label="页尾导航">
       {pages.slice(1).map(({ label, path }) => <a key={path} href={path}>{label}</a>)}
       <a href={oldStudio} target="_blank" rel="noreferrer">旧版作品集 <Arrow /></a>
-      <PrivacyLink />
+      <VisitLinks />
     </nav>
     <span>© {new Date().getFullYear()} Yue Studio</span>
   </footer>;

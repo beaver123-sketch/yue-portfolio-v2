@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { LockKeyhole } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { entryArea } from "@/lib/visit-areas";
 import styles from "./visit-marker.module.css";
@@ -65,8 +66,13 @@ async function record(path:string,details:boolean) {
   }
 }
 
-export function PrivacyLink() {
-  return <button type="button" className={styles.link} onClick={()=>window.dispatchEvent(new Event("yue:privacy"))}>访问统计设置</button>;
+export function VisitLinks() {
+  return <span className={styles.links}>
+    <button type="button" className={styles.link} onClick={()=>window.dispatchEvent(new Event("yue:privacy"))}>访问统计设置</button>
+    <a className={styles.manage} href="/portfolio?edit=visits">
+      <LockKeyhole size={13} strokeWidth={1.6} aria-hidden="true"/>访问管理
+    </a>
+  </span>;
 }
 
 export function VisitMarker() {
