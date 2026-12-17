@@ -11,7 +11,7 @@ export function EditorAccess({editable}:{editable:boolean}){
     try{
       const response=await fetch("/api/editor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password,logout:editable})});
       if(response.ok)location.replace(editable?"/portfolio":location.href);
-      else setMessage("请检查管理口令");
+      else setMessage(response.status===429?"尝试次数过多，请 5 分钟后再试":response.status===403?"请检查管理口令":"管理服务暂时不可用");
     }catch{setMessage("连接失败，请重试")}
   }}>
     {!editable&&<input autoComplete="current-password" type="password" name="password" placeholder="管理口令" aria-label="管理口令" required/>}

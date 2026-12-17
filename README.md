@@ -8,9 +8,11 @@
 
 - 作品目录与顺序由 lib/work-index.ts 管理，内容见 lib/product-cases.ts、lib/creative-cases.ts、lib/extended-work.ts 和 lib/studio-content.ts。
 - public/plates 下的 full 和 small 分别存放大图和缩略图。原型位于 public/demos，由 lib/prototypes.ts 关联，在隔离的 iframe 中显示。
-- /portfolio?edit=1 可登录配图管理。生产环境通过 PORTFOLIO_EDITOR_PASSWORD 配置随机管理口令（至少 24 字符），登录 8 小时后失效。口令只保存在 Vercel 环境变量中。轮换后重新部署生效。
-- /portfolio?edit=visits 使用同一管理口令查看匿名访问记录。管理区时钟上的金点表示本浏览器上次查看后有新访问，关闭记录窗口即标为已读。列表显示近 30 天的访问次数和最近 50 次的时间、入口栏目。
-- 记录按浏览器本地的最近活动时间合并，间隔不足 30 分钟视作同次访问。只在页面可见时上报，不发送搜索参数或访客标识，管理登录、常见爬虫和内嵌预览不计入。统计仅供参考，不代表独立访客人数。Blob 的 visits-v1/ 标记与作品配图隔离，过期时间设为 30 天。
+- /portfolio?edit=1 用于配图管理，/portfolio?edit=visits 用于访问记录。两处共用登录，8 小时后失效。生产环境 PORTFOLIO_EDITOR_PASSWORD 仅保存 scrypt 校验值。格式为 scrypt:<32 位十六进制盐>:<64 位十六进制摘要>，以盐的字符串作为 Node.js scryptSync 第二个参数，输出 32 字节。修改后重新部署，已有登录随之失效。
+- VISIT_DATA_KEY 是独立的随机 32 字节密钥，以 64 位小写十六进制保存在服务端。更换管理口令时保留此密钥，否则之前的加密记录将无法解密。密钥及口令均不可提交。
+- 管理区时钟的金点表示本浏览器上次查看后有新访问，关闭记录窗口即标为已读。展示近 30 天记录，按同一浏览器的活动时间合并，间隔达到 30 分钟另计。访问次数不代表独立访客人数。
+- 默认仅统计时间和入口。访客同意详细统计后才记录 IP、估算地区、设备、浏览作品及回访状态，可在页脚调整。遵循 GPC 和 DNT。列表 IP 默认打码，管理登录后可单条展开。管理访问、常见爬虫和内嵌预览不计入。
+- Blob 的 visits-v2/ 标记使用 AES-256-GCM 加密，保留 30 天，兼容读取 visits-v1/ 的旧匿名记录。
 - 上传功能需要为项目连接公开的 Vercel Blob 存储，配置 BLOB_READ_WRITE_TOKEN。上传的图片对访客公开，只上传已经脱敏、适合展示的材料。移除替换图后恢复内置图。
 - 不要提交环境变量、个人档案、工作台数据或原始资料包。
 

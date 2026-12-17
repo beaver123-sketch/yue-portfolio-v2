@@ -8,7 +8,7 @@ export const areas = {
 };
 
 export type Area = keyof typeof areas;
-export type Visit = { time: number; area: Area };
+export type Visit = { id:string; time:number; area:Area; works:string[]; detail?: { ip:string; location:string; device:string; returning:boolean } };
 
 export function entryArea(path: string): Area | undefined {
   if (path === "/") return "home";
