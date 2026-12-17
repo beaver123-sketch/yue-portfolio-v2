@@ -1,4 +1,5 @@
 "use client";
+import { VisitHistory } from "./visit-history";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import {EditorAccess} from "./editor-access";
 import { hasDemo } from "@/lib/prototypes";
@@ -55,7 +56,7 @@ export function EditDirectory({category}:{category:string}) {
   }
   if(!index?.editable) return <EditorAccess editable={false}/>;
   const matches=index.projects.filter(p=>(group==="全部"||group===p.group||(group==="所有产品"&&productGroups.includes(p.group)))&&p.name.toLowerCase().includes(query.trim().toLowerCase())&&(!missing||p.count<p.total)&&(!needed||(!hasDemo(p.id)&&p.count===0)));
-  return <div className="ys-editor"><EditorAccess editable={true}/>
+  return <div className="ys-editor"><EditorAccess editable={true}/><VisitHistory/>
     <button type="button" className="yc-photo-toggle" onClick={()=>modal.current?.showModal()}><Images size={17}/>管理配图</button>
     <dialog ref={modal} onClose={closeDirectory} className="ys-edit-dialog" aria-labelledby="ys-edit-title">
       <div className="ys-edit-header"><h2 id="ys-edit-title">管理配图</h2><button type="button" onClick={()=>modal.current?.close()} aria-label="关闭配图管理"><X size={20}/></button></div>

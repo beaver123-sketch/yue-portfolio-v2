@@ -1,3 +1,4 @@
+import { VisitMarker } from "@/components/visit-marker";
 import type { Metadata } from "next";
 import "./globals.css";
 import "./studio.css";
@@ -13,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="zh-CN" data-scroll-behavior="smooth"><body>{children}</body></html>;
+  return <html lang="zh-CN" data-scroll-behavior="smooth"><body>{children}<VisitMarker/></body></html>;
 }

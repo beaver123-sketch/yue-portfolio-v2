@@ -2,7 +2,7 @@
 import {useState,useEffect} from "react";
 export function EditorAccess({editable}:{editable:boolean}){
   const [show,setShow]=useState(false),[message,setMessage]=useState("");
-  useEffect(()=>setShow(new URLSearchParams(location.search).get("edit")==="1"),[]);
+  useEffect(()=>setShow(new URLSearchParams(location.search).get("edit")==="1" || new URLSearchParams(location.search).get("edit")==="visits"),[]);
   if(!editable&&!show)return null;
   return <form className="ys-login" onSubmit={async event=>{
     event.preventDefault();
@@ -14,7 +14,7 @@ export function EditorAccess({editable}:{editable:boolean}){
       else setMessage("请检查管理口令");
     }catch{setMessage("连接失败，请重试")}
   }}>
-    {!editable&&<input autoComplete="current-password" type="password" name="password" placeholder="配图管理口令" aria-label="配图管理口令" required/>}
+    {!editable&&<input autoComplete="current-password" type="password" name="password" placeholder="管理口令" aria-label="管理口令" required/>}
     <button className="yc-photo-toggle" type="submit">{editable?"退出管理":"登录管理"}</button>
     <span role="status">{message}</span>
   </form>

@@ -1,0 +1,28 @@
+.trigger, .panel button {
+  background: transparent; border: 0; color: var(--muted); padding: 0;
+}
+.trigger, .panel header button {
+  position: relative; display:inline-grid; place-items:center; width:40px; height:40px; border-radius:50%;
+}
+.trigger:hover, .panel header button:hover { color:var(--warm); background:#b58a4212; }
+.trigger i, .panel i { display:inline-block; width:6px; height:6px; border-radius:50%; background:#b68337; }
+.trigger i { position:absolute; right:6px; top:6px; }
+.panel {
+  width:min(410px,92vw); max-height:80dvh; padding:20px 24px;
+  border:1px solid var(--line); border-radius:14px; color:var(--ink); background:var(--page);
+  box-shadow:0 22px 80px #271c0f1c;
+}
+.panel[open] { display:flex; flex-direction:column; }
+.panel::backdrop { background:#211e1947; }
+.panel header, .panel li { display:flex; align-items:center; justify-content:space-between; }
+.panel h2 { font-size:20px; font-weight:560; }
+.panel header button { margin-right:-10px; }
+.panel p { font-size:14px; margin:6px 0 18px; }
+.panel b, .panel p button { color:var(--warm); }
+.panel ol { border-block:1px solid var(--line); overflow:auto; overscroll-behavior:contain; padding:0; margin:0; }
+.panel li { min-height:45px; font-size:14px; }
+.panel li + li { border-top:1px solid #8d754418; }
+.panel li i { vertical-align:middle; margin-left:9px; }
+.panel time { font-variant-numeric:tabular-nums; color:var(--muted); font-size:13px; }
+.panel footer { font-size:12px; line-height:1.7; color:var(--muted); margin-top:16px; }
+.empty { padding:35px 0; text-align:center; background:#f5f2ec; font-size:14px; }

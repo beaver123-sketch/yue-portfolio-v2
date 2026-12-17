@@ -2,7 +2,7 @@
 .ys-index-title,.ys-section-head,.ys-tile-info,.ys-edit-header,.ys-options,.ys-editor-list a,.ys-paging { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
 .ys-index-title { margin-bottom:1.6rem; }
 .ys-index-title .studio-listing-header { margin:0; }
-.ys-editor { flex:none; }
+.ys-editor { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
 .ys-section { margin-block-start:clamp(3.4rem,6vw,6.1rem); }
 .studio-controls + .ys-section { margin-block-start:2.2rem; }
 .ys-product-extra { margin-top:1.9rem; }

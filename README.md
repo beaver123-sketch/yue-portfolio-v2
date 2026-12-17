@@ -9,6 +9,8 @@
 - 作品目录与顺序由 lib/work-index.ts 管理，内容见 lib/product-cases.ts、lib/creative-cases.ts、lib/extended-work.ts 和 lib/studio-content.ts。
 - public/plates 下的 full 和 small 分别存放大图和缩略图。原型位于 public/demos，由 lib/prototypes.ts 关联，在隔离的 iframe 中显示。
 - /portfolio?edit=1 可登录配图管理。生产环境通过 PORTFOLIO_EDITOR_PASSWORD 配置随机管理口令（至少 24 字符），登录 8 小时后失效。口令只保存在 Vercel 环境变量中。轮换后重新部署生效。
+- /portfolio?edit=visits 使用同一管理口令查看匿名访问记录。管理区时钟上的金点表示本浏览器上次查看后有新访问，关闭记录窗口即标为已读。列表显示近 30 天的访问次数和最近 50 次的时间、入口栏目。
+- 记录按浏览器本地的最近活动时间合并，间隔不足 30 分钟视作同次访问。只在页面可见时上报，不发送搜索参数或访客标识，管理登录、常见爬虫和内嵌预览不计入。统计仅供参考，不代表独立访客人数。Blob 的 visits-v1/ 标记与作品配图隔离，过期时间设为 30 天。
 - 上传功能需要为项目连接公开的 Vercel Blob 存储，配置 BLOB_READ_WRITE_TOKEN。上传的图片对访客公开，只上传已经脱敏、适合展示的材料。移除替换图后恢复内置图。
 - 不要提交环境变量、个人档案、工作台数据或原始资料包。
 
